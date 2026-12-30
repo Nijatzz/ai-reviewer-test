@@ -1,0 +1,60 @@
+{
+ "version": "v09",
+ "repeat": 2,
+ "who": "claude",
+ "model": [
+  "claude-opus-5-6"
+ ],
+ "prompt_sha256": "bb7bf0b3228d0e0b29eb57c34bfe04996fc6d733f36bf275b750f81ae1f2b379",
+ "started": "2026-12-28 14:40",
+ "seconds": 190,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 614,
+  "cache_read_input_tokens": 51481,
+  "output_tokens": 22472,
+  "output_tokens_details": {
+   "thinking_tokens": 21766
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 614,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 22472,
+    "cache_read_input_tokens": 51481,
+    "cache_creation_input_tokens": 614,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 614
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "tools": [],
+ "answer": {
+  "broken": 98,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "342-343 (tighten)",
+    "what": "The cut length is computed as `sig.mul(0.5f).div(|g_v| - ...)`, that is (-S)/(2|g_v|). Lemma 17 only allows a cut of length -S/|g_v|, so the factor 0.5 has no justification and every cut is about twice as deep as proved.",
+    "why": "Lemma 17 gives x_v <= lo_v - S/|g_v| for g_v > 0 and x_v >= hi_v + S/|g_v| for g_v < 0. The code instead enforces x_v <= lo_v - S/(2|g_v|) and x_v >= hi_v + S/(2|g_v|), up to paddings of about 2^-20. Step 5 (a failed test still cuts the box) and the 'Cuts' rounding paragraph therefore do not cover the program. The cut boxes nlo/nhi are used for `empty`, for halving, for stragglers and for the hand-over to Fin, so a solution in the removed part is lost without any UNDECIDED.",
+    "case": "Take a side [lo_v, hi_v] = [1.00, 1.02] with g_v = 1 and S = -0.010. Lemma 17 allows solutions up to x_v = 1.010, but the code sets nhi_v to about 1.005, so a solution at x_v = 1.008 is deleted. This is also the typical situation near a nondegenerate solution x*: in a small box choose lambda with lambda*DF = e_v and beta_p = alpha_p*Df(pi_p). Then g = e_v, and up to second-order terms and small paddings lambda.c - sum u_p = c_v - x*_v, so S = lo_v - x*_v and x*_v = lo_v + (-S). The correct cut just keeps x*, while the code cuts at lo_v + (-S)/2, halfway between lo_v and x*_v, and removes the solution.",
+    "confidence": 98
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 98,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"342-343 (tighten)\",\n      \"what\": \"The cut length is computed as `sig.mul(0.5f).div(|g_v| - ...)`, that is (-S)/(2|g_v|). Lemma 17 only allows a cut of length -S/|g_v|, so the factor 0.5 has no justification and every cut is about twice as deep as proved.\",\n      \"why\": \"Lemma 17 gives x_v <= lo_v - S/|g_v| for g_v > 0 and x_v >= hi_v + S/|g_v| for g_v < 0. The code instead enforces x_v <= lo_v - S/(2|g_v|) and x_v >= hi_v + S/(2|g_v|), up to paddings of about 2^-20. Step 5 (a failed test still cuts the box) and the 'Cuts' rounding paragraph therefore do not cover the program. The cut boxes nlo/nhi are used for `empty`, for halving, for stragglers and for the hand-over to Fin, so a solution in the removed part is lost without any UNDECIDED.\",\n      \"case\": \"Take a side [lo_v, hi_v] = [1.00, 1.02] with g_v = 1 and S = -0.010. Lemma 17 allows solutions up to x_v = 1.010, but the code sets nhi_v to about 1.005, so a solution at x_v = 1.008 is deleted. This is also the typical situation near a nondegenerate solution x*: in a small box choose lambda with lambda*DF = e_v and beta_p = alpha_p*Df(pi_p). Then g = e_v, and up to second-order terms and small paddings lambda.c - sum u_p = c_v - x*_v, so S = lo_v - x*_v and x*_v = lo_v + (-S). The correct cut just keeps x*, while the code cuts at lo_v + (-S)/2, halfway between lo_v and x*_v, and removes the solution.\",\n      \"confidence\": 98\n    }\n  ]\n}\n```"
+}

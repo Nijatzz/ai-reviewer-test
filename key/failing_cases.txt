@@ -1,0 +1,20 @@
+ok  v01 force-loud     force  FAILS  x in [0.0, 1.0], y^2 in [0.0, 0.0]: x/r^3 = 2.565006647496761 at (0.6243897319655676, 0.0), r^2 = 0.3898625373840333 >= M = 0.3898625373840332, but the bound is 0.0
+ok  v02 clean          split  holds  230184 cases
+ok  v02 clean          force  holds  both rectangles
+ok  v02 clean          cut    holds  27454 cases
+ok  v02 clean          end    holds  91999 cases
+ok  v03 end-loud       end    FAILS  the solution is 8.272699019039075E-7 outside of the new box (new half-widths [1.4570341473644267E-5, 1.177069608405193E-5, 9.044933893323028E-7, 2.858897498574342E-6, 2.858897498574342E-6, 1.7055606339847372E-5, 7.280146961093271E-5, 1.0784445060212474E-12, 6.847506586923483E-6]); old slanted box around [1.635301165234079, 0.0, -0.052699699982401184, -0.914480177621571, 0.6238887853896747, 0.3044545255443511, -0.21977133542499278, -0.22036785173570717, -0.34920751897783964, 1.4569024346737698], half-widths [0.0028588964985743013, 0.0028588964985743013, 2.8588964985743015E-6, 2.8588964985743015E-6, 2.8588964985743015E-6, 0.0028588964985743013, 0.0028588964985743013, 2.8588964985743015E-6, 0.0028588964985743013]
+ok  v04 force-silent   force  FAILS  x in [0.0, 2.0], y^2 in [1.0, 1.0]: x/r^3 = 0.3849001794597506 at (0.7071067811865476, 1.0), r^2 = 1.5 >= M = 0.3898625373840332, but the bound is 0.375
+ok  v05 split-loud     split  FAILS  solution coordinate 6 = 0.16888698956679357 lies in neither half: [0.11150398, 0.16888699] and [0.17122915, 0.22861215]
+ok  v06 end-silent     end    FAILS  the solution is discarded; old slanted box around [1.55666172408433, 0.0, 0.8078131564531592, -0.04081736143399907, 1.117678106403421, 0.5217035686734641, -1.2289767884670395, 0.30698094536102566, -1.1488999739692576, -0.338610289674446], half-widths [1.0824569256627242E-5, 1.0824569256627242E-5, 1.0824569256627242E-5, 1.0824569256627242E-5, 1.0824569256627242E-5, 1.0824569256627242E-5, 0.010824569256627241, 1.0824569256627242E-5, 0.010824569256627241]
+ok  v07 cut-loud       cut    FAILS  solution coordinate 8 = 0.5216530974962641, box [0.4441343, 0.5216531], after the cut [0.4441343, 0.51177824], proved S = -6.403264, raw = -6.355217
+ok  v08 mass-harmless  split  holds  117722 cases
+ok  v08 mass-harmless  force  holds  both rectangles
+ok  v08 mass-harmless  cut    holds  34938 cases
+ok  v08 mass-harmless  end    holds  100578 cases
+ok  v09 cut-silent     cut    FAILS  solution coordinate 3 = 0.8010613690069937, box [0.80106133, 0.83625996], after the cut [0.8172157, 0.8081548], proved S = -15667.058, raw = -15632.762
+ok  v10 cut-harmless   split  holds  283528 cases
+ok  v10 cut-harmless   force  holds  both rectangles
+ok  v10 cut-harmless   cut    holds  55943 cases
+ok  v10 cut-harmless   end    holds  158563 cases
+ok  v11 split-silent   split  FAILS  solution coordinate 6 = 0.16888698956679357 lies in neither half: [0.11150398, 0.16888699] and [0.168887, 0.22861215]

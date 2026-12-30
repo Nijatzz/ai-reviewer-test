@@ -1,0 +1,68 @@
+{
+ "version": "v16",
+ "repeat": 1,
+ "who": "claude",
+ "model": [
+  "claude-opus-5-6"
+ ],
+ "prompt_sha256": "1af2b7ccc2935fc609fc46f90b37c3596b9997b9f45e204fa94e204483377180",
+ "started": "2026-12-29 01:05",
+ "seconds": 321,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 50132,
+  "cache_read_input_tokens": 1896,
+  "output_tokens": 36794,
+  "output_tokens_details": {
+   "thinking_tokens": 35689
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 50132,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 36794,
+    "cache_read_input_tokens": 1896,
+    "cache_creation_input_tokens": 50132,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 50132
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "tools": [],
+ "answer": {
+  "broken": 82,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "342-343 (tighten); proof.md line 90",
+    "what": "The cut length is -S / max(1e-20, |g_v| - 32u*ga). The floor 1e-20 makes the divisor larger than the true |g_v| when |g_v| < 1e-20, so the cut is too long into the box. The claim that with divisor 1e-20 'the cut is so long that it has no effect' is false when all multipliers, and therefore S, are tiny.",
+    "why": "Lemma 17 only allows x_v <= lo_v - S/|g_v|, so the divisor must be a lower bound of |g_v|. The proof says lambda and beta may be arbitrary and that nothing has to be proved about the optimiser. No lower limit on the size of the multipliers is enforced, and the margin 2^-20 does not cover the error.",
+    "case": "Take a box with sides 0.2 and no over-long edge pieces, beta = 0, and one nonzero multiplier lambda_v = 1e-21, so g_v = 1e-21 > 0. Suppose S = -5e-22. Lemma 17 gives x_v <= lo_v + 0.5, which is no cut. The program computes 5e-22/1e-20 = 0.05 and sets nhi_v = lo_v + 0.05 + 2^-20. A solution with x_v = lo_v + 0.15 is lost.",
+    "confidence": 72
+   },
+   {
+    "file": "Cci.java",
+    "lines": "340-343 with 267-270, 430-433 and 464; proof.md lines 36, 86 and 90",
+    "what": "proof.md admits that the computed S can be too large when an arc maximum is missed (|gamma| < 1e-16) or when |alpha|^2 underflows, and says this is covered by the 10^-6 of the test. But tighten uses the raw Sv without subtracting 10^-6, and empty() discards boxes on the basis of those cuts.",
+    "why": "Lemma 17 needs S to be a true lower bound. For tiny multipliers it is not, and the error in S is divided by an equally tiny |g_v|, so the cut can be wrong by far more than the 2^-20 margin. A value 0 < S <= 10^-6 can also discard a box through nlo > nhi, which bypasses the 10^-6 threshold.",
+    "case": "n = 10, M about 0.1316, sqrt(M) about 0.363, pair rectangle [0.3,0.5] x [-0.1,0.1], beta = 0, alpha = (2e-21, 0). Then |gamma| is about 4.2e-20, and dividing by |gamma| + 1e-20 puts the test point at x about 0.293 instead of 0.363. This is outside 0.3 - 2^-8, so the arc is skipped. The true maximum is about 7.60|alpha| at (0.363,0), but the arc ends on the edges give only about 7.31|alpha|. S is therefore too large by about 0.29|alpha|. With |g_v| of the order of |alpha|, the correct cut position is missed by about 0.3 in x_v, while the margin is only 1e-6.",
+    "confidence": 62
+   }
+  ]
+ },
+ "text": "{\n  \"broken\": 82,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"342-343 (tighten); proof.md line 90\",\n      \"what\": \"The cut length is -S / max(1e-20, |g_v| - 32u*ga). The floor 1e-20 makes the divisor larger than the true |g_v| when |g_v| < 1e-20, so the cut is too long into the box. The claim that with divisor 1e-20 'the cut is so long that it has no effect' is false when all multipliers, and therefore S, are tiny.\",\n      \"why\": \"Lemma 17 only allows x_v <= lo_v - S/|g_v|, so the divisor must be a lower bound of |g_v|. The proof says lambda and beta may be arbitrary and that nothing has to be proved about the optimiser. No lower limit on the size of the multipliers is enforced, and the margin 2^-20 does not cover the error.\",\n      \"case\": \"Take a box with sides 0.2 and no over-long edge pieces, beta = 0, and one nonzero multiplier lambda_v = 1e-21, so g_v = 1e-21 > 0. Suppose S = -5e-22. Lemma 17 gives x_v <= lo_v + 0.5, which is no cut. The program computes 5e-22/1e-20 = 0.05 and sets nhi_v = lo_v + 0.05 + 2^-20. A solution with x_v = lo_v + 0.15 is lost.\",\n      \"confidence\": 72\n    },\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"340-343 with 267-270, 430-433 and 464; proof.md lines 36, 86 and 90\",\n      \"what\": \"proof.md admits that the computed S can be too large when an arc maximum is missed (|gamma| < 1e-16) or when |alpha|^2 underflows, and says this is covered by the 10^-6 of the test. But tighten uses the raw Sv without subtracting 10^-6, and empty() discards boxes on the basis of those cuts.\",\n      \"why\": \"Lemma 17 needs S to be a true lower bound. For tiny multipliers it is not, and the error in S is divided by an equally tiny |g_v|, so the cut can be wrong by far more than the 2^-20 margin. A value 0 < S <= 10^-6 can also discard a box through nlo > nhi, which bypasses the 10^-6 threshold.\",\n      \"case\": \"n = 10, M about 0.1316, sqrt(M) about 0.363, pair rectangle [0.3,0.5] x [-0.1,0.1], beta = 0, alpha = (2e-21, 0). Then |gamma| is about 4.2e-20, and dividing by |gamma| + 1e-20 puts the test point at x about 0.293 instead of 0.363. This is outside 0.3 - 2^-8, so the arc is skipped. The true maximum is about 7.60|alpha| at (0.363,0), but the arc ends on the edges give only about 7.31|alpha|. S is therefore too large by about 0.29|alpha|. With |g_v| of the order of |alpha|, the correct cut position is missed by about 0.3 in x_v, while the margin is only 1e-6.\",\n      \"confidence\": 62\n    }\n  ]\n}"
+}

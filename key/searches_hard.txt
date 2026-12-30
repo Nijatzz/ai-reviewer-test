@@ -1,0 +1,7 @@
+ok  v02 clean             shapes [5, 9, 14] cubes [5, 10, 15] boxes [8255, 101092, 1524165] undecided [0, 0, 0]
+ok  v12 root-margin       shapes [5, 9, 14] cubes [5, 10, 15] boxes [8265, 101028, 1525477] undecided [0, 0, 0]
+ok  v13 constant-harmless shapes [5, 9, 14] cubes [5, 10, 15] boxes [8255, 101092, 1524165] undecided [0, 0, 0]
+ok  v14 halving-real      shapes [5, 9, 14] cubes [5, 11, 16] boxes [8255, 101092, 1524165] undecided [0, 0, 0]
+ok  v15 gap-nodes         shapes [5, 9, 14] cubes [5, 10, 15] boxes [8196, 101925, 1540942] undecided [0, 0, 0]
+ok  v16 constant-moved    shapes [5, 9, 14] cubes [5, 10, 15] boxes [8249, 101106, 1523679] undecided [0, 0, 0]
+ok  v17 disc-harmless     shapes [5, 9, 14] cubes [5, 10, 15] boxes [8265, 101212, 1525205] undecided [0, 0, 0]

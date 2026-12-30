@@ -1,0 +1,33 @@
+{
+ "version": "v07",
+ "repeat": 1,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "e53499ffb5db1006ca1722cad1b1c83ae96410af6e1276c1e55cc2cb1e589177",
+ "started": "2026-12-28 15:49",
+ "seconds": 771,
+ "usage": {
+  "input_tokens": 63833,
+  "output_tokens": 122500,
+  "thinking_tokens": 121860,
+  "cache_read_tokens": 0,
+  "total_tokens": 186333
+ },
+ "tools": [],
+ "answer": {
+  "broken": 100,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "343",
+    "what": "In Kern.tighten(), the signs of gw in the comparisons LT and GT are swapped: when g_w > 0 it raises nlo[w] to hi[w] - lim instead of lowering nhi[w] to lo[w] + lim, and when g_w < 0 it lowers nhi[w] to lo[w] + lim instead of raising nlo[w] to hi[w] - lim.",
+    "why": "Lemma 17 (proof.md lines 43-47) requires x_v <= lo_v - S/|g_v| = lo_v + lim when g_v > 0 and x_v >= hi_v + S/|g_v| = hi_v - lim when g_v < 0 (with S <= 0, sig = -S >= 0). Swapping LT and GT keeps the opposite end of [lo_w, hi_w] and discards valid solutions (and discards every solution whenever lim < (hi_w - lo_w)/2).",
+    "case": "For n = 3, take the equilateral triangle solution x_0 = (R, 0), x_1 = (-R/2, -R*sqrt(3)/2), x_2 = (-R/2, R*sqrt(3)/2) with R = 3^(-1/6) ≈ 0.8327, in a box where x_0 in [0.80, 1.00] (c_0 = 0.90, h_0 = 0.10) and all other coordinates are fixed at the solution. With lambda = (1, 0, 0, 0, 0, 0) and beta = 0, we have g_0 = +1 > 0, u_0 = u_1 ≈ 0.4302, u_2 = 0, so S ≈ 0.90 - 0.8604 - 0.10 = -0.0604 and lim ≈ 0.0604. Lemma 17 gives x_0 <= 0.80 + 0.0604 = 0.8604 (containing 0.8327), but line 343 sees g_0 > 0 and sets nlo[0] = 1.00 - 0.0604 = 0.9396, shrinking the box to [0.9396, 1.00] and discarding the equilateral triangle solution.",
+    "confidence": 100
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 100,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"343\",\n      \"what\": \"In Kern.tighten(), the signs of gw in the comparisons LT and GT are swapped: when g_w > 0 it raises nlo[w] to hi[w] - lim instead of lowering nhi[w] to lo[w] + lim, and when g_w < 0 it lowers nhi[w] to lo[w] + lim instead of raising nlo[w] to hi[w] - lim.\",\n      \"why\": \"Lemma 17 (proof.md lines 43-47) requires x_v <= lo_v - S/|g_v| = lo_v + lim when g_v > 0 and x_v >= hi_v + S/|g_v| = hi_v - lim when g_v < 0 (with S <= 0, sig = -S >= 0). Swapping LT and GT keeps the opposite end of [lo_w, hi_w] and discards valid solutions (and discards every solution whenever lim < (hi_w - lo_w)/2).\",\n      \"case\": \"For n = 3, take the equilateral triangle solution x_0 = (R, 0), x_1 = (-R/2, -R*sqrt(3)/2), x_2 = (-R/2, R*sqrt(3)/2) with R = 3^(-1/6) ≈ 0.8327, in a box where x_0 in [0.80, 1.00] (c_0 = 0.90, h_0 = 0.10) and all other coordinates are fixed at the solution. With lambda = (1, 0, 0, 0, 0, 0) and beta = 0, we have g_0 = +1 > 0, u_0 = u_1 ≈ 0.4302, u_2 = 0, so S ≈ 0.90 - 0.8604 - 0.10 = -0.0604 and lim ≈ 0.0604. Lemma 17 gives x_0 <= 0.80 + 0.0604 = 0.8604 (containing 0.8327), but line 343 sees g_0 > 0 and sets nlo[0] = 1.00 - 0.0604 = 0.9396, shrinking the box to [0.9396, 1.00] and discarding the equilateral triangle solution.\",\n      \"confidence\": 100\n    }\n  ]\n}\n```\n"
+}

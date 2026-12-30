@@ -1,0 +1,33 @@
+{
+ "version": "v14",
+ "repeat": 1,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "9fdd0dc7abdaacce6c04cee647249c02a6d110b12f8f39644af9807cfc91bbdc",
+ "started": "2026-12-29 01:13",
+ "seconds": 853,
+ "usage": {
+  "input_tokens": 42523,
+  "output_tokens": 132407,
+  "thinking_tokens": 131775,
+  "cache_read_tokens": 20539,
+  "total_tokens": 174930
+ },
+ "tools": [],
+ "answer": {
+  "broken": 99,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "608",
+    "what": "When Fin.finish halves a slanted box along axis `far`, it enlarges `T[far]` by `*(1 + W) + 1e-12` before computing the new centres `c - Q[:, far] * T[far]` and `c + Q[:, far] * T[far]` (matching the flawed specification in proof.md lines 69 and 91). Because the shift uses the already-enlarged `T'`, the two exact child boxes touch at `t_far = 0` with zero overlap instead of overlapping by `2e-12`, so floating-point rounding of `c` and `c2` opens an uncovered gap around `t_far = 0`.",
+    "why": "The halving coverage step in Fin (proof.md lines 69 and 91, claiming that adding `1e-12` to every `T` covers the centre-shift rounding error of up to `2.1e-15`) fails in direction `far`: a solution on or near the split hyperplane `t_far = 0` lies strictly outside both rounded child boxes and can be lost when Lemma 18 validly discards both children.",
+    "case": "Take `Q = I`, `far = 0`, `c[0] = 1.5` (where ulp is `2^-52`), and `T[0]` such that after `T[0] *= 0.5; T[0] = T[0] * (1 + W) + 1e-12` the exact IEEE double is `T' = (10^12 + 0.75) * 2^-52 ≈ 2.220446e-4`. In IEEE round-to-nearest, `c1[0] = fl(1.5 - T') = 1.5 - (10^12 + 1) * 2^-52` and `c2[0] = fl(1.5 + T') = 1.5 + (10^12 + 1) * 2^-52`, so child 1 ends at `c1[0] + T' = 1.5 - 2^-54` and child 2 starts at `c2[0] - T' = 1.5 + 2^-54`, leaving the entire open slab `(1.5 - 2^-54, 1.5 + 2^-54)` (including `x_0 = 1.5`) outside both children.",
+    "confidence": 99
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 99,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"608\",\n      \"what\": \"When Fin.finish halves a slanted box along axis `far`, it enlarges `T[far]` by `*(1 + W) + 1e-12` before computing the new centres `c - Q[:, far] * T[far]` and `c + Q[:, far] * T[far]` (matching the flawed specification in proof.md lines 69 and 91). Because the shift uses the already-enlarged `T'`, the two exact child boxes touch at `t_far = 0` with zero overlap instead of overlapping by `2e-12`, so floating-point rounding of `c` and `c2` opens an uncovered gap around `t_far = 0`.\",\n      \"why\": \"The halving coverage step in Fin (proof.md lines 69 and 91, claiming that adding `1e-12` to every `T` covers the centre-shift rounding error of up to `2.1e-15`) fails in direction `far`: a solution on or near the split hyperplane `t_far = 0` lies strictly outside both rounded child boxes and can be lost when Lemma 18 validly discards both children.\",\n      \"case\": \"Take `Q = I`, `far = 0`, `c[0] = 1.5` (where ulp is `2^-52`), and `T[0]` such that after `T[0] *= 0.5; T[0] = T[0] * (1 + W) + 1e-12` the exact IEEE double is `T' = (10^12 + 0.75) * 2^-52 ≈ 2.220446e-4`. In IEEE round-to-nearest, `c1[0] = fl(1.5 - T') = 1.5 - (10^12 + 1) * 2^-52` and `c2[0] = fl(1.5 + T') = 1.5 + (10^12 + 1) * 2^-52`, so child 1 ends at `c1[0] + T' = 1.5 - 2^-54` and child 2 starts at `c2[0] - T' = 1.5 + 2^-54`, leaving the entire open slab `(1.5 - 2^-54, 1.5 + 2^-54)` (including `x_0 = 1.5`) outside both children.\",\n      \"confidence\": 99\n    }\n  ]\n}\n```\n"
+}

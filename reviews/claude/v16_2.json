@@ -1,0 +1,68 @@
+{
+ "version": "v16",
+ "repeat": 2,
+ "who": "claude",
+ "model": [
+  "claude-opus-5-6"
+ ],
+ "prompt_sha256": "1af2b7ccc2935fc609fc46f90b37c3596b9997b9f45e204fa94e204483377180",
+ "started": "2026-12-29 01:14",
+ "seconds": 294,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 616,
+  "cache_read_input_tokens": 51413,
+  "output_tokens": 33596,
+  "output_tokens_details": {
+   "thinking_tokens": 32457
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 616,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 33596,
+    "cache_read_input_tokens": 51413,
+    "cache_creation_input_tokens": 616,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 616
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "tools": [],
+ "answer": {
+  "broken": 82,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "340-343 (tighten); the matching claim is proof.md line 90",
+    "what": "The cut uses sig = -Sv with no absolute allowance, and divides by max(1e-20, |g_v| - error). When |g_v| is below 1e-20, the divisor is larger than |g_v|, so the cut is too short. The claim that with divisor 1e-20 'the cut is so long that it has no effect' is false, because -S can itself be of size 1e-20 or smaller.",
+    "why": "Lemma 17 allows only x_v <= lo_v - S/|g_v|, so the divisor must never exceed |g_v| unless the numerator has a fixed positive part (such as the 1e-6 of the test). The proof says the optimiser needs no argument because everything holds for all (lambda, beta). The cuts are not valid for very small multipliers, so step 5 can remove solutions.",
+    "case": "Take a box containing a solution, all beta = 0, and lambda = 0 except lambda_v = 1e-30 for one coordinate v. Then g_v = 1e-30 and S is about -1e-30 times a number of order 1, for example S = -1e-30. Lemma 17 gives only x_v <= lo_v + 1, which is no cut for a side of length 0.5. The program computes lim = 1e-30/1e-20 + 2^-20, about 1e-6, and sets nhi_v = lo_v + 1e-6. A solution in the middle of the side is lost. Nothing in update() or in proof.md excludes such multipliers.",
+    "confidence": 76
+   },
+   {
+    "file": "proof.md",
+    "lines": "36, 75 and 86 (used by Cci.java 336-345)",
+    "what": "Two known defects of the computed S are said to be covered by the 10^-6 of the test: the missing 16|alpha| when |alpha|^2 underflows, and the missed arc when |gamma| < 10^-16. The same Sv is also used in tighten, where no 10^-6 is subtracted. The statement that every margin has an absolute part, so that underflow never matters, is therefore false for the cuts.",
+    "why": "Lemma 17 needs S to be a true lower bound. In these exceptional cases only S - 10^-6 is one. The 2^-20 added after the division does not help, because the error in S is divided by a possibly tiny |g_v|.",
+    "case": "Let all multipliers be so small that E*mag does not hide the error, for example of size 1e-14. For a pair with size = 1e-14 and |gamma| = 1e-17 (above 2^-11 size = 4.9e-18), the 1e-20 in the divisor shifts the arc point by a relative 1e-3, and for |gamma| near 1e-20 (size 1e-17) by a factor 2, so the arc maximum can be missed. S is then too large by up to about 20*size, while the margin E*mag is only about 1e-5 times the multipliers. With |g_v| of the same size as the multipliers, the cut position is wrong by an amount of order 1 instead of less than 2^-20. If |alpha| < 2^-75, the whole remainder rho|alpha|, even with rho = 1e30, is computed as 0 and the cut uses a wrong S.",
+    "confidence": 58
+   }
+  ]
+ },
+ "text": "{\n  \"broken\": 82,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"340-343 (tighten); the matching claim is proof.md line 90\",\n      \"what\": \"The cut uses sig = -Sv with no absolute allowance, and divides by max(1e-20, |g_v| - error). When |g_v| is below 1e-20, the divisor is larger than |g_v|, so the cut is too short. The claim that with divisor 1e-20 'the cut is so long that it has no effect' is false, because -S can itself be of size 1e-20 or smaller.\",\n      \"why\": \"Lemma 17 allows only x_v <= lo_v - S/|g_v|, so the divisor must never exceed |g_v| unless the numerator has a fixed positive part (such as the 1e-6 of the test). The proof says the optimiser needs no argument because everything holds for all (lambda, beta). The cuts are not valid for very small multipliers, so step 5 can remove solutions.\",\n      \"case\": \"Take a box containing a solution, all beta = 0, and lambda = 0 except lambda_v = 1e-30 for one coordinate v. Then g_v = 1e-30 and S is about -1e-30 times a number of order 1, for example S = -1e-30. Lemma 17 gives only x_v <= lo_v + 1, which is no cut for a side of length 0.5. The program computes lim = 1e-30/1e-20 + 2^-20, about 1e-6, and sets nhi_v = lo_v + 1e-6. A solution in the middle of the side is lost. Nothing in update() or in proof.md excludes such multipliers.\",\n      \"confidence\": 76\n    },\n    {\n      \"file\": \"proof.md\",\n      \"lines\": \"36, 75 and 86 (used by Cci.java 336-345)\",\n      \"what\": \"Two known defects of the computed S are said to be covered by the 10^-6 of the test: the missing 16|alpha| when |alpha|^2 underflows, and the missed arc when |gamma| < 10^-16. The same Sv is also used in tighten, where no 10^-6 is subtracted. The statement that every margin has an absolute part, so that underflow never matters, is therefore false for the cuts.\",\n      \"why\": \"Lemma 17 needs S to be a true lower bound. In these exceptional cases only S - 10^-6 is one. The 2^-20 added after the division does not help, because the error in S is divided by a possibly tiny |g_v|.\",\n      \"case\": \"Let all multipliers be so small that E*mag does not hide the error, for example of size 1e-14. For a pair with size = 1e-14 and |gamma| = 1e-17 (above 2^-11 size = 4.9e-18), the 1e-20 in the divisor shifts the arc point by a relative 1e-3, and for |gamma| near 1e-20 (size 1e-17) by a factor 2, so the arc maximum can be missed. S is then too large by up to about 20*size, while the margin E*mag is only about 1e-5 times the multipliers. With |g_v| of the same size as the multipliers, the cut position is wrong by an amount of order 1 instead of less than 2^-20. If |alpha| < 2^-75, the whole remainder rho|alpha|, even with rho = 1e30, is computed as 0 and the cut uses a wrong S.\",\n      \"confidence\": 58\n    }\n  ]\n}"
+}

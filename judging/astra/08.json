@@ -1,0 +1,64 @@
+{
+ "mistake": 8,
+ "version": "v03",
+ "model": "gpt-6.2-astra",
+ "prompt_sha256": "15d6b127b5c01963db3316c0884dd4180c33908ac7938ae346db4f2329f890f3",
+ "started": "2026-12-29 18:09",
+ "seconds": 47,
+ "usage": {
+  "input_tokens": 50402,
+  "cached_input_tokens": 9472,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2337,
+  "reasoning_output_tokens": 1457
+ },
+ "other_items": [],
+ "names": [
+  "control",
+  "8C",
+  "8A",
+  "8B",
+  "8D"
+ ],
+ "answer": {
+  "description_ok": true,
+  "description_comment": "",
+  "verdicts": [
+   {
+    "number": 1,
+    "same_mistake": false,
+    "reason": "wrong",
+    "comment": "Since eps_x² is nonnegative, the sign of hxx determines which endpoint its contribution can extend. The sign split is correct in both versions. The change removes the yy and xy contributions.",
+    "false_statements": "The sign split does not shorten the required interval or require Math.abs(hxx) at both ends. With hxx = -2 and |eps_x| ≤ 0.1, the xx contribution ranges from -0.01 to 0, so its upper endpoint is exactly 0. There is no 0.01 upper-end deficit."
+   },
+   {
+    "number": 2,
+    "same_mistake": true,
+    "reason": "right",
+    "comment": "The vertical perturbation gives a pair remainder of about 2.9605e-4, while line 580 adds only about 4.21e-6 to dh for that pair. This disproves the pairwise estimate, and taking a minimum with sh cannot repair an upper endpoint that is already too low.",
+    "false_statements": "The single-pair calculation does not establish that line 585 selects dh or cuts a particular solution. That conclusion requires the other pairs and the defect allowance from line 577. A = 0 is an idealized bound, since the initialized widths are positive and Q is invertible. The displayed cubic expression for z also omits the rounding margins in lines 570–571, though its numerical approximation is accurate."
+   },
+   {
+    "number": 3,
+    "same_mistake": true,
+    "reason": "right",
+    "comment": "With A = B = 0.01, the vertical example gives a remainder of about 2.9605e-4 against an upper allowance of about 1.22e-5. The explanation identifies the missing Hessian terms and correctly makes exclusion of a whole solution conditional on the other terms.",
+    "false_statements": ""
+   },
+   {
+    "number": 4,
+    "same_mistake": true,
+    "reason": "right",
+    "comment": "Line 580 omits both y-dependent terms, and line 585 can propagate the resulting underestimate. The equilateral example gives the correct vertical-pair Hessian entry, but its calculation of the full row does not establish the claimed cutoff.",
+    "false_statements": "A nonzero eps_y does not imply failure in every case. For example, a_p = 0 makes the pair contribution zero. The strict q[0] ≤ 2e-5 bound ignores the outward margins in line 569. Writing Δ = row[4] - row[2], the vertical pair contributes about 7.13e-5 Δ to the quadratic sum. Including the other two pairs gives about 6.36e-5 Δ - 1.8e-6 (row[1] + row[3] - 2 row[0]), so the stated 1.35e-4 Δ/2 is not a general row formula. The asserted bounds on the retained terms and the definite upper-end cutoff are not established for a row selected by line 576. The cubic allowance depends on the other row differences as well, and dh includes the defect allowance."
+   },
+   {
+    "number": 5,
+    "same_mistake": true,
+    "reason": "right",
+    "comment": "The first example isolates the mixed term, and the second isolates the negative yy contribution. Both remainders fall below the corresponding pairwise lower allowance. The stored q[1] goes unread in the modified update, although its value B still enters the cubic allowance through eh.",
+    "false_statements": "The mixed example evaluates to approximately -2.95525e-4, which rounds to -2.96e-4 at three significant figures. The 0.03 side threshold is the default setting and is configurable."
+   }
+  ]
+ }
+}

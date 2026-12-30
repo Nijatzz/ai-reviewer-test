@@ -1,0 +1,48 @@
+{
+ "mistake": 9,
+ "version": "v14",
+ "model": "gpt-6.2-astra",
+ "prompt_sha256": "9de72f9082db7351dd18c3ea0cc6bbfd328bac15e76ee95e3d9d28ff18fe9831",
+ "started": "2026-12-29 18:09",
+ "seconds": 22,
+ "usage": {
+  "input_tokens": 49853,
+  "cached_input_tokens": 9472,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1111,
+  "reasoning_output_tokens": 618
+ },
+ "other_items": [],
+ "names": [
+  "9B",
+  "9A",
+  "control"
+ ],
+ "answer": {
+  "description_ok": true,
+  "description_comment": "",
+  "verdicts": [
+   {
+    "number": 1,
+    "same_mistake": true,
+    "reason": "right",
+    "comment": "Line 608 uses the same enlarged T' for the centre shift and the child half-width, so the inner faces meet exactly before rounding. At 2.5, the stated shift rounds each centre outward by 2^-53, leaving a gap of width 2^-52. Line 600 passes those widths directly to step.",
+    "false_statements": ""
+   },
+   {
+    "number": 2,
+    "same_mistake": true,
+    "reason": "right",
+    "comment": "At 1.5, the fractional 0.75 ulp in the shift rounds outward to one ulp on each side. Each inner face therefore misses the midpoint by 2^-54, as claimed. Lemma 18 only bounds solutions inside the child being tested, so discarding both children would leave this gap unchecked.",
+    "false_statements": "If 2e-12 is intended as the exact overlap with unpadded centre shifts, it counts only the additive padding. The factor 1 + W would also contribute. Rounding can open a gap, as it does in the example, but need not do so at every split."
+   },
+   {
+    "number": 3,
+    "same_mistake": true,
+    "reason": "wrong",
+    "comment": "It identifies the possible loss of coverage at the split. A single rounded centre update per child suffices because the inner faces begin with zero overlap. Increasing the padding to 1e-10 would move each centre farther out by the same amount added to its half-width.",
+    "false_statements": "The claim that 1e-12 is too small because centre errors sum past it is incorrect. For 10 bodies there are 19 unknowns, since m = 2n - 1, and the centre array has 20 entries including the fixed y_0. The proposed thousand-halving case establishes neither an accumulated error above 1e-12 nor exclusion of the midpoint. Changing the constant to 1e-10 does not guarantee coverage."
+   }
+  ]
+ }
+}

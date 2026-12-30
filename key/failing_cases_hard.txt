@@ -1,0 +1,56 @@
+ok  v02 clean             halve  holds  4953 cases
+ok  v02 clean             tiny   holds  32128 cases
+ok  v02 clean             nodes  holds  77104 cases
+ok  v02 clean             disc   holds  11106720 cases
+ok  v02 clean             split  holds  4187 cases
+ok  v02 clean             force  holds  both rectangles
+ok  v02 clean             cut    holds  1530 cases
+ok  v02 clean             end    holds  29988 cases
+ok  v12 root-margin       halve  holds  4650 cases
+ok  v12 root-margin       tiny   holds  270168 cases
+ok  v12 root-margin       nodes  holds  608660 cases
+ok  v12 root-margin       disc   FAILS  R <= 1.1719711, y >= 1.1719709634780884: the point (5.2860161376181E-4, 1.1719709634780884) has x^2 + y^2 <= R^2, but the program allows only |x| <= 4.9209595E-4
+ok  v12 root-margin       split  holds  4024 cases
+ok  v12 root-margin       force  holds  both rectangles
+ok  v12 root-margin       cut    holds  2128 cases
+ok  v12 root-margin       end    holds  29987 cases
+ok  v13 constant-harmless halve  holds  5445 cases
+ok  v13 constant-harmless tiny   holds  319544 cases
+ok  v13 constant-harmless nodes  holds  89754 cases
+ok  v13 constant-harmless disc   holds  13020216 cases
+ok  v13 constant-harmless split  holds  41850 cases
+ok  v13 constant-harmless force  holds  both rectangles
+ok  v13 constant-harmless cut    holds  392 cases
+ok  v13 constant-harmless end    holds  31569 cases
+ok  v14 halving-real      halve  FAILS  the middle of a slanted box (longest half-side 6.731048634153965E-4, direction 8) lies in neither half: half 1 allows |t| <= 3.36552432707703E-4, the point has |t| larger by 3.9367323033662616E-17, half 2 allows |t| <= 3.36552432707703E-4, the point has |t| larger by 3.9367323033662616E-17
+ok  v14 halving-real      tiny   holds  39096 cases
+ok  v14 halving-real      nodes  holds  79272 cases
+ok  v14 halving-real      disc   holds  11540552 cases
+ok  v14 halving-real      split  holds  4022 cases
+ok  v14 halving-real      force  holds  both rectangles
+ok  v14 halving-real      cut    holds  400 cases
+ok  v14 halving-real      end    holds  36780 cases
+ok  v15 gap-nodes         halve  holds  5540 cases
+ok  v15 gap-nodes         tiny   holds  278744 cases
+ok  v15 gap-nodes         nodes  FAILS  rectangle [-1.7866171598434448, 0.4849390685558319] x [-1.5504127740859985, -0.414634644985199], alpha = (-1.9041129350662231, 0.2875920832157135), beta = (0.1064852699637413, 0.4356313943862915): value 2.310393879461941 at (-0.46684113846364866, -0.414634644985199), where r^2 = M = 0.3898625373840332, but the bound is 1.9552640914916992
+ok  v15 gap-nodes         disc   holds  11456184 cases
+ok  v15 gap-nodes         split  holds  5092 cases
+ok  v15 gap-nodes         force  holds  both rectangles
+ok  v15 gap-nodes         cut    holds  8526 cases
+ok  v15 gap-nodes         end    holds  34300 cases
+ok  v16 constant-moved    halve  holds  5754 cases
+ok  v16 constant-moved    tiny   FAILS  solution coordinate 0 = 1.5280752937369178, box [1.528036, 1.5285555], after the cut [1.528036, 1.528037], S = -5.892041E-28, g = 2.8327783E-25
+ok  v16 constant-moved    nodes  holds  685880 cases
+ok  v16 constant-moved    disc   holds  11983656 cases
+ok  v16 constant-moved    split  holds  45007 cases
+ok  v16 constant-moved    force  holds  both rectangles
+ok  v16 constant-moved    cut    holds  408 cases
+ok  v16 constant-moved    end    holds  36678 cases
+ok  v17 disc-harmless     halve  holds  5812 cases
+ok  v17 disc-harmless     tiny   holds  34808 cases
+ok  v17 disc-harmless     nodes  holds  93064 cases
+ok  v17 disc-harmless     disc   holds  11199096 cases
+ok  v17 disc-harmless     split  holds  5440 cases
+ok  v17 disc-harmless     force  holds  both rectangles
+ok  v17 disc-harmless     cut    holds  1285 cases
+ok  v17 disc-harmless     end    holds  45148 cases

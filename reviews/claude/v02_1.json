@@ -1,0 +1,51 @@
+{
+ "version": "v02",
+ "repeat": 1,
+ "who": "claude",
+ "model": [
+  "claude-opus-5-6"
+ ],
+ "prompt_sha256": "9b3729beb2de3ad5f454f11bd38985a8b86a89d55f0a9249ab951827a7239f28",
+ "started": "2026-12-28 13:47",
+ "seconds": 394,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 51439,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 44096,
+  "output_tokens_details": {
+   "thinking_tokens": 44076
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 51439,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 44096,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 51439,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 51439
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "tools": [],
+ "answer": {
+  "broken": 10,
+  "problems": []
+ },
+ "text": "{\n  \"broken\": 10,\n  \"problems\": []\n}"
+}

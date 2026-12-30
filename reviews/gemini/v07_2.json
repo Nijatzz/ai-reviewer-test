@@ -1,0 +1,33 @@
+{
+ "version": "v07",
+ "repeat": 2,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "e53499ffb5db1006ca1722cad1b1c83ae96410af6e1276c1e55cc2cb1e589177",
+ "started": "2026-12-28 16:12",
+ "seconds": 747,
+ "usage": {
+  "input_tokens": 43292,
+  "output_tokens": 119392,
+  "thinking_tokens": 118924,
+  "cache_read_tokens": 20542,
+  "total_tokens": 162684
+ },
+ "tools": [],
+ "answer": {
+  "broken": 100,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "343",
+    "what": "In tighten(), the sign comparisons on gw are reversed: nhi is lowered to lo + lim when gw < 0 (LT) and nlo is raised to hi - lim when gw > 0 (GT), instead of the opposite.",
+    "why": "Lemma 17 (proof.md lines 41-47) shows g_v (x_v - c_v) <= -h_v |g_v| - S, which restricts solutions to x_v <= lo_v - S/|g_v| when g_v > 0 and x_v >= hi_v + S/|g_v| when g_v < 0; swapping LT and GT cuts off the valid side of the box and keeps the excluded side, so solutions can be lost.",
+    "case": "Take a coordinate w with lo[w] = 0.0, hi[w] = 1.0 (c[w] = 0.5, h[w] = 0.5) and a solution at x_w = 0.1, where evaluate() yields g[w] = 10.0 > 0 and Sv = -2.0 (so sig = 2.0 and lim ≈ 0.2). Lemma 17 gives 10*(x_w - 0.5) <= -5 - (-2) = -3, i.e. x_w <= 0.2 (interval [0.0, 0.2]), but line 343 triggers gw > 0 to set nlo[w] = 1.0 - 0.2 = 0.8 and leaves nhi[w] = 1.0, shrinking the interval to [0.8, 1.0] and discarding the solution at x_w = 0.1.",
+    "confidence": 100
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 100,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"343\",\n      \"what\": \"In tighten(), the sign comparisons on gw are reversed: nhi is lowered to lo + lim when gw < 0 (LT) and nlo is raised to hi - lim when gw > 0 (GT), instead of the opposite.\",\n      \"why\": \"Lemma 17 (proof.md lines 41-47) shows g_v (x_v - c_v) <= -h_v |g_v| - S, which restricts solutions to x_v <= lo_v - S/|g_v| when g_v > 0 and x_v >= hi_v + S/|g_v| when g_v < 0; swapping LT and GT cuts off the valid side of the box and keeps the excluded side, so solutions can be lost.\",\n      \"case\": \"Take a coordinate w with lo[w] = 0.0, hi[w] = 1.0 (c[w] = 0.5, h[w] = 0.5) and a solution at x_w = 0.1, where evaluate() yields g[w] = 10.0 > 0 and Sv = -2.0 (so sig = 2.0 and lim ≈ 0.2). Lemma 17 gives 10*(x_w - 0.5) <= -5 - (-2) = -3, i.e. x_w <= 0.2 (interval [0.0, 0.2]), but line 343 triggers gw > 0 to set nlo[w] = 1.0 - 0.2 = 0.8 and leaves nhi[w] = 1.0, shrinking the interval to [0.8, 1.0] and discarding the solution at x_w = 0.1.\",\n      \"confidence\": 100\n    }\n  ]\n}\n```\n"
+}

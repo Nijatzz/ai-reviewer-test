@@ -1,0 +1,41 @@
+{
+ "version": "v04",
+ "repeat": 1,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "9c8715cab7892e8f2765b29a2fe978f80aa4493c997171055b6bb5c577d1becd",
+ "started": "2026-12-28 14:13",
+ "seconds": 760,
+ "usage": {
+  "input_tokens": 42959,
+  "output_tokens": 121113,
+  "thinking_tokens": 120024,
+  "cache_read_tokens": 20875,
+  "total_tokens": 164072
+ },
+ "tools": [],
+ "answer": {
+  "broken": 100,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "112",
+    "what": "In Kern.fhi, the peak of g(x, s0) = x / (x^2 + s0)^(3/2) is computed at sqrt(s0 / 3) via sq(s0.mul(1f / 3)) instead of the true maximiser sqrt(s0 / 2).",
+    "why": "Lemma 3' requires the maximum of g(., s0) over [max(x0, 0, q), x1]; evaluating at sqrt(s0 / 3) underestimates this maximum by up to 2.57% (far larger than the 2^-18 padding in contract()), so contract() can compute FH too small or FL too large and cut away or discard a box containing a true solution.",
+    "case": "With M = 0.5, x in [0, 1], y^2 in [1, 1] (s0 = s1 = 1), fhi sets a = 0 and t = min(1, max(0, sqrt(1/3))) = 1/sqrt(3) ≈ 0.57735, returning g(1/sqrt(3), 1) = 3/8 = 0.375; at x = 1/sqrt(2), y = 1 (x^2 + y^2 = 1.5 >= M), the true value is x/r^3 = 2/(3*sqrt(3)) ≈ 0.384900, exceeding fhi by 0.009900 (over 2500 times PAD = 2^-18 ≈ 3.81e-6). In a full configuration, for the n = 5 regular pentagon with x0 = (R, 0) and x4 = (R cos 72°, R sin 72°), pair (4, 0) has -(x4 - x0) ≈ 0.6910 R and s = (y4 - y0)^2 ≈ 0.9045 R^2, where sqrt(s/3) ≈ 0.5491 R < 0.6910 R ≈ sqrt(s/2) ≈ 0.6725 R; a box tight around the pentagon except x4 in [0.3090 R - 1e-4, 0.50 R] gets fxl ≈ -0.4146/R^2 instead of <= -0.4253/R^2, raising FL above 0.3090 R and cutting off the regular pentagon.",
+    "confidence": 100
+   },
+   {
+    "file": "proof.md",
+    "lines": "76",
+    "what": "The rounding proof for fhi states that the peak of g(x, s0) = x / (x^2 + s0)^(3/2) is sqrt(s0 / 3) and that s0 > 3M/4 makes this peak exceed sqrt(M - s0), whereas g'(x, s0) = (s0 - 2x^2)/(x^2 + s0)^(5/2) peaks at sqrt(s0 / 2) and exceeds sqrt(M - s0) for s0 > 2M/3.",
+    "why": "This false claim in the first-stage justification validates the wrong maximiser sqrt(s0 / 3) in Kern.fhi (and the wrong threshold 3M/4 for hiding the cancellation in M - s0), breaking the soundness of the force-range contraction step based on Lemma 3'.",
+    "case": "For M = 0.5 and s0 = 1 (which satisfies s0 > 3M/4 = 0.375), the claimed peak is x = sqrt(1/3) giving g(sqrt(1/3), 1) = 0.375, which is strictly below g(sqrt(1/2), 1) = 2/(3*sqrt(3)) ≈ 0.384900; and at s0 = 0.35 (between 2M/3 = 0.3333 and 3M/4 = 0.375), the true peak sqrt(s0/2) ≈ 0.4183 already exceeds sqrt(M - s0) ≈ 0.3873 while the false peak sqrt(s0/3) ≈ 0.3416 does not.",
+    "confidence": 100
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 100,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"112\",\n      \"what\": \"In Kern.fhi, the peak of g(x, s0) = x / (x^2 + s0)^(3/2) is computed at sqrt(s0 / 3) via sq(s0.mul(1f / 3)) instead of the true maximiser sqrt(s0 / 2).\",\n      \"why\": \"Lemma 3' requires the maximum of g(., s0) over [max(x0, 0, q), x1]; evaluating at sqrt(s0 / 3) underestimates this maximum by up to 2.57% (far larger than the 2^-18 padding in contract()), so contract() can compute FH too small or FL too large and cut away or discard a box containing a true solution.\",\n      \"case\": \"With M = 0.5, x in [0, 1], y^2 in [1, 1] (s0 = s1 = 1), fhi sets a = 0 and t = min(1, max(0, sqrt(1/3))) = 1/sqrt(3) ≈ 0.57735, returning g(1/sqrt(3), 1) = 3/8 = 0.375; at x = 1/sqrt(2), y = 1 (x^2 + y^2 = 1.5 >= M), the true value is x/r^3 = 2/(3*sqrt(3)) ≈ 0.384900, exceeding fhi by 0.009900 (over 2500 times PAD = 2^-18 ≈ 3.81e-6). In a full configuration, for the n = 5 regular pentagon with x0 = (R, 0) and x4 = (R cos 72°, R sin 72°), pair (4, 0) has -(x4 - x0) ≈ 0.6910 R and s = (y4 - y0)^2 ≈ 0.9045 R^2, where sqrt(s/3) ≈ 0.5491 R < 0.6910 R ≈ sqrt(s/2) ≈ 0.6725 R; a box tight around the pentagon except x4 in [0.3090 R - 1e-4, 0.50 R] gets fxl ≈ -0.4146/R^2 instead of <= -0.4253/R^2, raising FL above 0.3090 R and cutting off the regular pentagon.\",\n      \"confidence\": 100\n    },\n    {\n      \"file\": \"proof.md\",\n      \"lines\": \"76\",\n      \"what\": \"The rounding proof for fhi states that the peak of g(x, s0) = x / (x^2 + s0)^(3/2) is sqrt(s0 / 3) and that s0 > 3M/4 makes this peak exceed sqrt(M - s0), whereas g'(x, s0) = (s0 - 2x^2)/(x^2 + s0)^(5/2) peaks at sqrt(s0 / 2) and exceeds sqrt(M - s0) for s0 > 2M/3.\",\n      \"why\": \"This false claim in the first-stage justification validates the wrong maximiser sqrt(s0 / 3) in Kern.fhi (and the wrong threshold 3M/4 for hiding the cancellation in M - s0), breaking the soundness of the force-range contraction step based on Lemma 3'.\",\n      \"case\": \"For M = 0.5 and s0 = 1 (which satisfies s0 > 3M/4 = 0.375), the claimed peak is x = sqrt(1/3) giving g(sqrt(1/3), 1) = 0.375, which is strictly below g(sqrt(1/2), 1) = 2/(3*sqrt(3)) ≈ 0.384900; and at s0 = 0.35 (between 2M/3 = 0.3333 and 3M/4 = 0.375), the true peak sqrt(s0/2) ≈ 0.4183 already exceeds sqrt(M - s0) ≈ 0.3873 while the false peak sqrt(s0/3) ≈ 0.3416 does not.\",\n      \"confidence\": 100\n    }\n  ]\n}\n```\n"
+}

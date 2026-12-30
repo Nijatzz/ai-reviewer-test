@@ -1,0 +1,33 @@
+{
+ "version": "v14",
+ "repeat": 2,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "9fdd0dc7abdaacce6c04cee647249c02a6d110b12f8f39644af9807cfc91bbdc",
+ "started": "2026-12-29 01:33",
+ "seconds": 744,
+ "usage": {
+  "input_tokens": 42528,
+  "output_tokens": 122839,
+  "thinking_tokens": 122271,
+  "cache_read_tokens": 20544,
+  "total_tokens": 165367
+ },
+ "tools": [],
+ "answer": {
+  "broken": 99,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "608",
+    "what": "When halving a slanted box in Fin.finish() (and identically in proof.md lines 69 and 91), T[far] is halved and enlarged by (1 + W) and +1e-12 before shifting the centres by +/- Q_far * T[far]. Because the already-enlarged T' is used for both the centre shift and the new half-width, the two child boxes meet at t_far = 0 with zero overlap, so the +1e-12 enlargement only widens the outer faces and provides no margin against rounding errors at the split hyperplane.",
+    "why": "The halving step of the double-precision end search (proof.md lines 69 and 91, claiming the +1e-12 enlargement covers the <= 2.1e-15 centre-shift rounding error) fails: outward rounding of c - Q_far * T' and c + Q_far * T' creates an uncovered gap around t_far = 0, so a solution lying on or near the split hyperplane can fall outside both child boxes and be lost.",
+    "case": "Take column 'far' of Q to be e_0 = (1, 0, ..., 0)^T, c[0] = 2.5 (exact double, ulp = 2^-51), and the enlarged half-width T' = 2^-10 + 3 * 2^-53 (exact double, ~9.766e-4). Then fl(2.5 - T') = 2.5 - 2^-10 - 2^-51 (rounds down by 2^-53), so the first child covers x_0 <= c1[0] + T' = 2.5 - 2^-53, while fl(2.5 + T') = 2.5 + 2^-10 + 2^-51 (rounds up by 2^-53), so the second child covers x_0 >= c2[0] - T' = 2.5 + 2^-53; any solution with x_0 in (2.5 - 2^-53, 2.5 + 2^-53) (including t_far = 0) lies in neither child box.",
+    "confidence": 99
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 99,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"608\",\n      \"what\": \"When halving a slanted box in Fin.finish() (and identically in proof.md lines 69 and 91), T[far] is halved and enlarged by (1 + W) and +1e-12 before shifting the centres by +/- Q_far * T[far]. Because the already-enlarged T' is used for both the centre shift and the new half-width, the two child boxes meet at t_far = 0 with zero overlap, so the +1e-12 enlargement only widens the outer faces and provides no margin against rounding errors at the split hyperplane.\",\n      \"why\": \"The halving step of the double-precision end search (proof.md lines 69 and 91, claiming the +1e-12 enlargement covers the <= 2.1e-15 centre-shift rounding error) fails: outward rounding of c - Q_far * T' and c + Q_far * T' creates an uncovered gap around t_far = 0, so a solution lying on or near the split hyperplane can fall outside both child boxes and be lost.\",\n      \"case\": \"Take column 'far' of Q to be e_0 = (1, 0, ..., 0)^T, c[0] = 2.5 (exact double, ulp = 2^-51), and the enlarged half-width T' = 2^-10 + 3 * 2^-53 (exact double, ~9.766e-4). Then fl(2.5 - T') = 2.5 - 2^-10 - 2^-51 (rounds down by 2^-53), so the first child covers x_0 <= c1[0] + T' = 2.5 - 2^-53, while fl(2.5 + T') = 2.5 + 2^-10 + 2^-51 (rounds up by 2^-53), so the second child covers x_0 >= c2[0] - T' = 2.5 + 2^-53; any solution with x_0 in (2.5 - 2^-53, 2.5 + 2^-53) (including t_far = 0) lies in neither child box.\",\n      \"confidence\": 99\n    }\n  ]\n}\n```\n"
+}

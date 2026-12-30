@@ -1,0 +1,24 @@
+{
+ "version": "v10",
+ "repeat": 1,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "811aecd9aba05d66f72bdfee86213487d845e354758ba92396a9de08a6b87da3",
+ "started": "2026-12-28 16:02",
+ "seconds": 756,
+ "usage": {
+  "input_tokens": 42971,
+  "output_tokens": 120191,
+  "thinking_tokens": 120168,
+  "cache_read_tokens": 20875,
+  "total_tokens": 163162
+ },
+ "tools": [],
+ "answer": {
+  "broken": 5,
+  "problems": []
+ },
+ "text": "```json\n{\n  \"broken\": 5,\n  \"problems\": []\n}\n```\n"
+}

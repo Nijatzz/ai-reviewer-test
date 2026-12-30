@@ -1,0 +1,60 @@
+{
+ "version": "v03",
+ "repeat": 2,
+ "who": "claude",
+ "model": [
+  "claude-opus-5-6"
+ ],
+ "prompt_sha256": "563db38e5193cb9f5644360c1c9f80afd5cf64a066022ee09dc179f15835a8a6",
+ "started": "2026-12-28 14:24",
+ "seconds": 204,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 615,
+  "cache_read_input_tokens": 51407,
+  "output_tokens": 23529,
+  "output_tokens_details": {
+   "thinking_tokens": 22908
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 615,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 23529,
+    "cache_read_input_tokens": 51407,
+    "cache_creation_input_tokens": 615,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 615
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "tools": [],
+ "answer": {
+  "broken": 98,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "580 (hxy and hyy are computed in line 579 but never used)",
+    "what": "The pair-by-pair bound of the second-order term in `step` adds only 0.5*max(0,±H_xx)*A^2 plus the cubic remainder z. The terms 0.5*max(0,±H_yy)*B^2 and |H_xy|*A*B are missing, so dl and dh are not valid bounds for the sum of the a_p.R_p.",
+    "why": "Lemma 18 and its first bullet need (1/2)H[eps,eps] <= (1/2)(max(0,H_xx)A^2 + max(0,H_yy)B^2) + |H_xy|AB. Line 585 intersects the invalid interval [dl,dh] with the valid quadratic-form interval [sl,sh] and with the old range of t_v. The interval for t_v can therefore be too short, or empty (return -1), and a box part that contains a solution can be discarded without UNDECIDED.",
+    "case": "Take a pair with pi=(0,1), a_p=(0,1) and A=B=0.01. Then H_xx=-3, H_xy=0 and H_yy=6. For eps=(0,0.01) the true term is a.R = 1/1.01^2 - 1 + 0.02 = 2.96e-4. The code adds max(0,-3)*A^2/2 = 0 plus z, which is about 4*(0.01414)^3/(0.98586)^5 = 1.2e-5, so dh is too small by about 2.8e-4 for this pair. If the other terms are small, a solution with t_v near -w.F(c)+2.96e-4 lies outside the computed interval and is cut off.",
+    "confidence": 98
+   }
+  ]
+ },
+ "text": "{\n  \"broken\": 98,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"580 (hxy and hyy are computed in line 579 but never used)\",\n      \"what\": \"The pair-by-pair bound of the second-order term in `step` adds only 0.5*max(0,±H_xx)*A^2 plus the cubic remainder z. The terms 0.5*max(0,±H_yy)*B^2 and |H_xy|*A*B are missing, so dl and dh are not valid bounds for the sum of the a_p.R_p.\",\n      \"why\": \"Lemma 18 and its first bullet need (1/2)H[eps,eps] <= (1/2)(max(0,H_xx)A^2 + max(0,H_yy)B^2) + |H_xy|AB. Line 585 intersects the invalid interval [dl,dh] with the valid quadratic-form interval [sl,sh] and with the old range of t_v. The interval for t_v can therefore be too short, or empty (return -1), and a box part that contains a solution can be discarded without UNDECIDED.\",\n      \"case\": \"Take a pair with pi=(0,1), a_p=(0,1) and A=B=0.01. Then H_xx=-3, H_xy=0 and H_yy=6. For eps=(0,0.01) the true term is a.R = 1/1.01^2 - 1 + 0.02 = 2.96e-4. The code adds max(0,-3)*A^2/2 = 0 plus z, which is about 4*(0.01414)^3/(0.98586)^5 = 1.2e-5, so dh is too small by about 2.8e-4 for this pair. If the other terms are small, a solution with t_v near -w.F(c)+2.96e-4 lies outside the computed interval and is cut off.\",\n      \"confidence\": 98\n    }\n  ]\n}"
+}

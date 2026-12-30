@@ -1,0 +1,33 @@
+{
+ "version": "v09",
+ "repeat": 2,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "bb7bf0b3228d0e0b29eb57c34bfe04996fc6d733f36bf275b750f81ae1f2b379",
+ "started": "2026-12-28 20:46",
+ "seconds": 713,
+ "usage": {
+  "input_tokens": 43297,
+  "output_tokens": 111693,
+  "thinking_tokens": 111096,
+  "cache_read_tokens": 20547,
+  "total_tokens": 154990
+ },
+ "tools": [],
+ "answer": {
+  "broken": 100,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "342",
+    "what": "In Kern.tighten(), the cut width is computed as sig.mul(0.5f).div(...) instead of sig.div(...), halving the allowed distance -S/|g_v| from the box endpoint.",
+    "why": "Lemma 17 (proof.md lines 41-47) only guarantees x_v <= lo_v - S/|g_v| when g_v > 0 (and x_v >= hi_v + S/|g_v| when g_v < 0). Multiplying sig = -S by 0.5 cuts twice as deeply as Lemma 17 permits, which can discard true solutions inside the box.",
+    "case": "For n = 3, take the equilateral triangle solution x* with x*_0 = R = 3^(-1/6) ≈ 0.832683, x*_1 = (-R/2, -sqrt(3)R/2), x*_2 = (-R/2, sqrt(3)R/2), in a box with x_0 in [0.80, 0.84] (c_0 = 0.82, h_0 = 0.02) and the other coordinates centered at x*_w with half-width 1e-4. With lam = (1,0,0,0,0,0), bet_(1,0) = bet_(2,0) = (5/12, 0), bet_(2,1) = (0,0), we have g_0 = 11/6 ≈ 1.8333, quadratic bound slack delta ≈ 0.0022, and S ≈ -(11/6)*(0.832683 - 0.80) - 0.0023 ≈ -0.0622 (sig ≈ 0.0622). Lemma 17 gives x_0 <= 0.80 + 0.0622/(11/6) ≈ 0.8339 (keeping x*_0), whereas line 342 sets lim ≈ 0.5 * 0.0622/(11/6) ≈ 0.0170 and cuts nhi[0] to 0.8170 < 0.832683, losing the solution.",
+    "confidence": 100
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 100,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"342\",\n      \"what\": \"In Kern.tighten(), the cut width is computed as sig.mul(0.5f).div(...) instead of sig.div(...), halving the allowed distance -S/|g_v| from the box endpoint.\",\n      \"why\": \"Lemma 17 (proof.md lines 41-47) only guarantees x_v <= lo_v - S/|g_v| when g_v > 0 (and x_v >= hi_v + S/|g_v| when g_v < 0). Multiplying sig = -S by 0.5 cuts twice as deeply as Lemma 17 permits, which can discard true solutions inside the box.\",\n      \"case\": \"For n = 3, take the equilateral triangle solution x* with x*_0 = R = 3^(-1/6) ≈ 0.832683, x*_1 = (-R/2, -sqrt(3)R/2), x*_2 = (-R/2, sqrt(3)R/2), in a box with x_0 in [0.80, 0.84] (c_0 = 0.82, h_0 = 0.02) and the other coordinates centered at x*_w with half-width 1e-4. With lam = (1,0,0,0,0,0), bet_(1,0) = bet_(2,0) = (5/12, 0), bet_(2,1) = (0,0), we have g_0 = 11/6 ≈ 1.8333, quadratic bound slack delta ≈ 0.0022, and S ≈ -(11/6)*(0.832683 - 0.80) - 0.0023 ≈ -0.0622 (sig ≈ 0.0622). Lemma 17 gives x_0 <= 0.80 + 0.0622/(11/6) ≈ 0.8339 (keeping x*_0), whereas line 342 sets lim ≈ 0.5 * 0.0622/(11/6) ≈ 0.0170 and cuts nhi[0] to 0.8170 < 0.832683, losing the solution.\",\n      \"confidence\": 100\n    }\n  ]\n}\n```\n"
+}

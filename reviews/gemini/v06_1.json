@@ -1,0 +1,33 @@
+{
+ "version": "v06",
+ "repeat": 1,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "6fee4ce9b7d4be4883214e9ef5cb9f137a586358e6a40dab0355550179ffbf88",
+ "started": "2026-12-28 16:00",
+ "seconds": 743,
+ "usage": {
+  "input_tokens": 43283,
+  "output_tokens": 117391,
+  "thinking_tokens": 116769,
+  "cache_read_tokens": 20542,
+  "total_tokens": 160674
+ },
+ "tools": [],
+ "answer": {
+  "broken": 100,
+  "problems": [
+   {
+    "file": "proof.md",
+    "lines": "56, 62",
+    "what": "Lemma 18 bounds the third-order Taylor remainder |a.R_p - (1/2)H[eps,eps]| by |a||eps|^3/(|pi|-|eps|)^5 using '24/4! = 1', but the remainder after the quadratic term has denominator 3! = 6, not 4! = 24, so the constant must be 24/3! = 4. Cci.java line 571 (Fin.step) implements this same bound without the factor of 4: (eh / rn^5 + 40*W / r^4) * eh^2 * (1 + W).",
+    "why": "Lemma 18 is false and the enclosing intervals [dl, dh] and [sl, sh] computed by Fin.step (Cci.java lines 571-585) underestimate the cubic remainder by up to a factor of 4, so a Newton step in the double-precision end stage (Fin) can shrink a slanted box past a genuine solution or falsely discard it as empty (lo[v] > hi[v]).",
+    "case": "Take pi = (1, 0), eps = (-0.01, 0), and a = (1, 0) (with |pi| - |eps| = 0.99 > 0.5|pi|, so Fin.step does not abort). Along y = 0, a.f(x,0) = x^(-2), so a.f(pi+eps) = 0.99^(-2) = 1.0203040506..., while a.f(pi) + a.Df(pi)eps + (1/2)H[eps,eps] = 1 + 0.02 + 0.0003 = 1.0203. The true remainder |a.R_p - (1/2)H[eps,eps]| is 4.0506e-6, which is nearly 4 times larger than the bound |a||eps|^3/(|pi|-|eps|)^5 = 0.01^3/0.99^5 = 1.0515e-6 claimed in Lemma 18 and computed in Cci.java line 571 (where the rounding margin 40*W*eh^2/r^4 is only ~5.7e-17).",
+    "confidence": 100
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 100,\n  \"problems\": [\n    {\n      \"file\": \"proof.md\",\n      \"lines\": \"56, 62\",\n      \"what\": \"Lemma 18 bounds the third-order Taylor remainder |a.R_p - (1/2)H[eps,eps]| by |a||eps|^3/(|pi|-|eps|)^5 using '24/4! = 1', but the remainder after the quadratic term has denominator 3! = 6, not 4! = 24, so the constant must be 24/3! = 4. Cci.java line 571 (Fin.step) implements this same bound without the factor of 4: (eh / rn^5 + 40*W / r^4) * eh^2 * (1 + W).\",\n      \"why\": \"Lemma 18 is false and the enclosing intervals [dl, dh] and [sl, sh] computed by Fin.step (Cci.java lines 571-585) underestimate the cubic remainder by up to a factor of 4, so a Newton step in the double-precision end stage (Fin) can shrink a slanted box past a genuine solution or falsely discard it as empty (lo[v] > hi[v]).\",\n      \"case\": \"Take pi = (1, 0), eps = (-0.01, 0), and a = (1, 0) (with |pi| - |eps| = 0.99 > 0.5|pi|, so Fin.step does not abort). Along y = 0, a.f(x,0) = x^(-2), so a.f(pi+eps) = 0.99^(-2) = 1.0203040506..., while a.f(pi) + a.Df(pi)eps + (1/2)H[eps,eps] = 1 + 0.02 + 0.0003 = 1.0203. The true remainder |a.R_p - (1/2)H[eps,eps]| is 4.0506e-6, which is nearly 4 times larger than the bound |a||eps|^3/(|pi|-|eps|)^5 = 0.01^3/0.99^5 = 1.0515e-6 claimed in Lemma 18 and computed in Cci.java line 571 (where the rounding margin 40*W*eh^2/r^4 is only ~5.7e-17).\",\n      \"confidence\": 100\n    }\n  ]\n}\n```\n"
+}

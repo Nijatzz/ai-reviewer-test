@@ -1,0 +1,33 @@
+{
+ "version": "v09",
+ "repeat": 1,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "bb7bf0b3228d0e0b29eb57c34bfe04996fc6d733f36bf275b750f81ae1f2b379",
+ "started": "2026-12-28 15:36",
+ "seconds": 675,
+ "usage": {
+  "input_tokens": 42968,
+  "output_tokens": 106307,
+  "thinking_tokens": 105797,
+  "cache_read_tokens": 20875,
+  "total_tokens": 149275
+ },
+ "tools": [],
+ "answer": {
+  "broken": 100,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "342",
+    "what": "In tighten(), the cut width lim multiplies sig (= -S) by 0.5f before dividing by |g_w|, making every cut twice as aggressive as Lemma 17 allows.",
+    "why": "Lemma 17 (proof.md lines 41-47) only guarantees x_v <= lo_v - S/|g_v| (for g_v > 0) and x_v >= hi_v + S/|g_v| (for g_v < 0). Using -0.5*S/|g_v| instead of -S/|g_v| invalidates the box-tightening step and can cut away real solutions.",
+    "case": "Place a box with half-widths h_v = 1e-3 (h_1 = 0) centred at a true central configuration c = x* (e.g., the n = 3 equilateral triangle). Choose multipliers (lam, bet) with bet_p = Df(pi_p)^T alpha_p and g = DF(c)^T lam = (1, g_1, 0, ..., 0). Then r0 = F(c) = 0, top_p + rho_p |alpha_p| = O(1e-5), so Sv approx -h_0 |g_0| - O(1e-5) approx -1.02e-3 and sig = -Sv approx 1.02e-3. Lemma 17 gives x_0 <= lo_0 + 1.02e-3 = c_0 + 2e-5 (retaining x*), but line 342 computes lim approx 0.5 * 1.02e-3 / 1 = 5.1e-4 and sets nhi[0] = lo_0 + 5.1e-4 = c_0 - 4.9e-4 < c_0 = x*_0, discarding the solution at the centre of the box.",
+    "confidence": 100
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 100,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"342\",\n      \"what\": \"In tighten(), the cut width lim multiplies sig (= -S) by 0.5f before dividing by |g_w|, making every cut twice as aggressive as Lemma 17 allows.\",\n      \"why\": \"Lemma 17 (proof.md lines 41-47) only guarantees x_v <= lo_v - S/|g_v| (for g_v > 0) and x_v >= hi_v + S/|g_v| (for g_v < 0). Using -0.5*S/|g_v| instead of -S/|g_v| invalidates the box-tightening step and can cut away real solutions.\",\n      \"case\": \"Place a box with half-widths h_v = 1e-3 (h_1 = 0) centred at a true central configuration c = x* (e.g., the n = 3 equilateral triangle). Choose multipliers (lam, bet) with bet_p = Df(pi_p)^T alpha_p and g = DF(c)^T lam = (1, g_1, 0, ..., 0). Then r0 = F(c) = 0, top_p + rho_p |alpha_p| = O(1e-5), so Sv approx -h_0 |g_0| - O(1e-5) approx -1.02e-3 and sig = -Sv approx 1.02e-3. Lemma 17 gives x_0 <= lo_0 + 1.02e-3 = c_0 + 2e-5 (retaining x*), but line 342 computes lim approx 0.5 * 1.02e-3 / 1 = 5.1e-4 and sets nhi[0] = lo_0 + 5.1e-4 = c_0 - 4.9e-4 < c_0 = x*_0, discarding the solution at the centre of the box.\",\n      \"confidence\": 100\n    }\n  ]\n}\n```\n"
+}

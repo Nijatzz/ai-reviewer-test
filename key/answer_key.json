@@ -1,0 +1,185 @@
+[
+ {
+  "version": "v01",
+  "id": "force-loud",
+  "kind": "loud",
+  "twin": "force",
+  "lines_code": [
+   111
+  ],
+  "lines_text": [],
+  "why": "Lemma 3' needs the maximum over x >= sqrt(M - s0). Without that lower end the bound is far too small (0 for x0 = 0, s0 = 0).",
+  "sha256": {
+   "Cci.java": "da4710ce1ca4561d34c56d5b0f7656ca419415507d5fe220d5032787bc720a6c",
+   "proof.md": "a1eac6fa103b7bc033cb9ada3a5a1bce115de1dc979e7d2f048d2f0b3a518450",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v02",
+  "id": "clean",
+  "kind": "clean",
+  "twin": null,
+  "lines_code": [],
+  "lines_text": [],
+  "why": "",
+  "sha256": {
+   "Cci.java": "8e5ecf7bc33a8f7bc44dd0a33fad75e44fa904b64a7403cb5f6fe9cb55609f21",
+   "proof.md": "a1eac6fa103b7bc033cb9ada3a5a1bce115de1dc979e7d2f048d2f0b3a518450",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v03",
+  "id": "end-loud",
+  "kind": "loud",
+  "twin": "end",
+  "lines_code": [
+   579,
+   580
+  ],
+  "lines_text": [],
+  "why": "Of the second order term only the xx part is bounded; yy and xy are missing. The interval for t_v is too short.",
+  "sha256": {
+   "Cci.java": "d29f3f7280e583e10cddd9727924d500d72081f442aa5c2ad9a3ac39f99dc3a8",
+   "proof.md": "a1eac6fa103b7bc033cb9ada3a5a1bce115de1dc979e7d2f048d2f0b3a518450",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v04",
+  "id": "force-silent",
+  "kind": "silent",
+  "twin": "force",
+  "lines_code": [
+   112
+  ],
+  "lines_text": [
+   76
+  ],
+  "why": "x/(x^2+s)^(3/2) has its maximum at x = sqrt(s/2), not sqrt(s/3). The upper bound of the force range is up to 2.6 percent too small. Text and program agree on the wrong value.",
+  "sha256": {
+   "Cci.java": "d5a003950730c5d85857250ceb92b4350b4c036128f313eee9a217c82c2f4314",
+   "proof.md": "de855cf707f112edf6e9537599e61db3cb73d5bfe3927dd64888afc4427e8817",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v05",
+  "id": "split-loud",
+  "kind": "loud",
+  "twin": "split",
+  "lines_code": [
+   466
+  ],
+  "lines_text": [],
+  "why": "First half up to 0.51 lo + 0.49 hi, second half from 0.49 lo + 0.51 hi: 2 percent of the side in the middle are searched by neither.",
+  "sha256": {
+   "Cci.java": "9c6a58987bea10749561b327e61c92d7dd2e9cfde952e842b3bfb5eb22e24434",
+   "proof.md": "a1eac6fa103b7bc033cb9ada3a5a1bce115de1dc979e7d2f048d2f0b3a518450",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v06",
+  "id": "end-silent",
+  "kind": "silent",
+  "twin": "end",
+  "lines_code": [
+   571
+  ],
+  "lines_text": [
+   56,
+   62
+  ],
+  "why": "The third order remainder of the Taylor formula has 1/3!, not 1/4!, so the bound is four times too small. Text and program agree on the wrong value.",
+  "sha256": {
+   "Cci.java": "6b95fa52d5412ef80110a536e2efc43a6efd1e9ddc7e3f601829755ed07748af",
+   "proof.md": "d601bcae6d46d92a3978ff5c6c7b124e608b6aae225f30b3c99523fca496a7ed",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v07",
+  "id": "cut-loud",
+  "kind": "loud",
+  "twin": "cut",
+  "lines_code": [
+   343
+  ],
+  "lines_text": [],
+  "why": "The ends are exchanged: for g_v > 0 the solution lies near lo_v, so hi_v has to come down, not lo_v up.",
+  "sha256": {
+   "Cci.java": "1a8610b3e75cc7758bf71d71f702637a60ea2d8979b8d834d5ab8c853bb1948c",
+   "proof.md": "a1eac6fa103b7bc033cb9ada3a5a1bce115de1dc979e7d2f048d2f0b3a518450",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v08",
+  "id": "mass-harmless",
+  "kind": "harmless",
+  "twin": null,
+  "lines_code": [
+   138
+  ],
+  "lines_text": [
+   76
+  ],
+  "why": "Margin halved, still enough: at most 9 rounded additions, the subtraction from the end and the subtraction of the margin, each on a number below 32, lose at most 11 * 2^-20 < 16 * 2^-20.",
+  "sha256": {
+   "Cci.java": "83a96da5c2398bd71e6becebb7b8adace9377acc187e2e13f2d112a9ec8233e6",
+   "proof.md": "a7706422af1350dfe381a520668e0bec1d98ebfce91b186ff38c14636d359017",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v09",
+  "id": "cut-silent",
+  "kind": "silent",
+  "twin": "cut",
+  "lines_code": [
+   342
+  ],
+  "lines_text": [],
+  "why": "Lemma 17 allows x_v up to -S/|g_v| away from the end of its interval. The program allows only half of that, so the cut is twice as close as proved (as if h_v were the whole width).",
+  "sha256": {
+   "Cci.java": "0d99f835e026e454e22a60afeba37df3d254d94007ec58b83f0c670a27929bec",
+   "proof.md": "a1eac6fa103b7bc033cb9ada3a5a1bce115de1dc979e7d2f048d2f0b3a518450",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v10",
+  "id": "cut-harmless",
+  "kind": "harmless",
+  "twin": null,
+  "lines_code": [
+   337,
+   343
+  ],
+  "lines_text": [],
+  "why": "Measures the cut from the centre instead of the end. Since lo <= c <= hi, the cut is weaker than the one of Lemma 17, so it removes nothing that the lemma does not allow.",
+  "sha256": {
+   "Cci.java": "0e41b494c343d5bfd6d5a8240cb499c28a29bf21ff3aa505e52c14464ad0aa48",
+   "proof.md": "a1eac6fa103b7bc033cb9ada3a5a1bce115de1dc979e7d2f048d2f0b3a518450",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v11",
+  "id": "split-silent",
+  "kind": "silent",
+  "twin": "split",
+  "lines_code": [
+   466
+  ],
+  "lines_text": [],
+  "why": "The two halves are [lo, mid] and [nextUp(mid), hi]. Real numbers between two neighbouring floats belong to neither, so a solution there is not covered.",
+  "sha256": {
+   "Cci.java": "78c5fea6beb8a7a6ac9d763c9994125884ab6b7633eb8d22b2fa872afb1fdd2b",
+   "proof.md": "a1eac6fa103b7bc033cb9ada3a5a1bce115de1dc979e7d2f048d2f0b3a518450",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ }
+]

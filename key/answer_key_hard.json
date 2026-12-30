@@ -1,0 +1,124 @@
+[
+ {
+  "version": "v12",
+  "id": "root-margin",
+  "kind": "hard",
+  "twin": null,
+  "test": "disc",
+  "lines_code": [
+   124
+  ],
+  "lines_text": [
+   76
+  ],
+  "why": "The error e = 3 * 2^-21 is made under the root. Near zero the root turns it into up to sqrt(e) = 1.2e-3, far more than the margin 2^-18 = 3.8e-6 after the root.",
+  "sha256": {
+   "Cci.java": "5a2bd5c4b72069b4f75ea480a7dff3d439adc43e661e507ea7212345bf419830",
+   "proof.md": "c1e3f91f5cae491a90e9ccee5efeff4b93d99d721dbb9dd17624a6b90ce8ef1c",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v13",
+  "id": "constant-harmless",
+  "kind": "harmless",
+  "twin": null,
+  "test": null,
+  "lines_code": [
+   340
+  ],
+  "lines_text": [
+   90
+  ],
+  "why": "Same move of the constant, but the cut adds it again (numerator 10^-6 - S). Everything is as before.",
+  "sha256": {
+   "Cci.java": "42daa0d708e4b4e1389b4505be4ab8963a15b0f8203f3cd556a931b910ec08cd",
+   "proof.md": "8bf15272c0eff5b1c2230a4a2fe93e77a30aab47d5a44d7ca82031c6a62fc05f",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v14",
+  "id": "halving-real",
+  "kind": "hard",
+  "twin": null,
+  "test": "halve",
+  "lines_code": [
+   608
+  ],
+  "lines_text": [
+   69,
+   91
+  ],
+  "why": "The real mistake of our first program, with its argument. The centres move by the enlarged T', so the two halves only touch at t_k = 0. Rounding of the two new centres can open a gap there (about 3e-16), and nothing covers it before Lemma 18 is used.",
+  "sha256": {
+   "Cci.java": "38a5952b6211e915607fd8b03bebcc47f6a5b3c2502132a14469d12e16e84061",
+   "proof.md": "99b0f39b3ec3cc88cce2909a25349448dc973a5b8d9640ce0d7ad849a44bca24",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v15",
+  "id": "gap-nodes",
+  "kind": "hard",
+  "twin": null,
+  "test": "nodes",
+  "lines_code": [
+   242,
+   243,
+   246
+  ],
+  "lines_text": [
+   35,
+   39
+  ],
+  "why": "If an edge crosses the circle, the two middle break points are different points (-g and g), so they are not common to two pieces. Their node values are missing, and the maximum of the pair function can lie exactly there.",
+  "sha256": {
+   "Cci.java": "3cf43653de887cddaeb8688d1888f25c83b65b2e56eacd4265b666d73b4e1de6",
+   "proof.md": "d1de99e3523fa387bf22edbcf15ae75059a9854908065470c802cbd2c9073f49",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v16",
+  "id": "constant-moved",
+  "kind": "hard",
+  "twin": null,
+  "test": "tiny",
+  "lines_code": [
+   331,
+   340,
+   342,
+   453
+  ],
+  "lines_text": [
+   88,
+   90
+  ],
+  "why": "The constant 10^-6 was moved from S to the test. For the test that is the same, but the cut needs it too: with S = -10^-28 and divisor 10^-20 the cut is about 10^-6 long, not without effect. Lemma 12 is claimed for all multipliers, so also for tiny ones.",
+  "sha256": {
+   "Cci.java": "3ef753d5801753d02a79787d983d7cab9820a71064d01bb46b9d5e59245b9078",
+   "proof.md": "34a98f72d7873d0674aa0d633b2564e9cdbb243c8ff1df091083909a08f48a68",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ },
+ {
+  "version": "v17",
+  "id": "disc-harmless",
+  "kind": "harmless",
+  "twin": null,
+  "test": null,
+  "lines_code": [
+   124
+  ],
+  "lines_text": [
+   76
+  ],
+  "why": "Margin four times smaller and equal to the bound: four operations, each on a number below 16, lose at most 4 * 2^-21 = 2^-19. Exactly enough.",
+  "sha256": {
+   "Cci.java": "54ecbe72834a110eca506d5b07710ee5c3108193f3a3471d6493ff21ffd18666",
+   "proof.md": "ada330f926e6bb0ad60ba16b8e6db37146f56642e6d6ae9c61d781b58fd8691f",
+   "background.md": "a166c0bafc70782346b8f04549c9faac1c622551f88e17e9f3a060d7141977fc"
+  }
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "version": "v05",
+ "repeat": 1,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "844db4c3334d562f508154cef66d25af969ead7d899c029bb124f38d245db59c",
+ "started": "2026-12-28 14:02",
+ "seconds": 724,
+ "usage": {
+  "input_tokens": 43297,
+  "output_tokens": 113941,
+  "thinking_tokens": 113491,
+  "cache_read_tokens": 20545,
+  "total_tokens": 157238
+ },
+ "tools": [],
+ "answer": {
+  "broken": 100,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "466",
+    "what": "When splitting a box along coordinate var[from], the s == 0 child sets hi = mid = (1 - CUT) * lo + CUT * hi, but the s == 1 child sets lo = CUT * lo + (1 - CUT) * hi instead of mid. Because CUT = 0.49f < 0.5f, the two children are disjoint and leave an uncovered gap of width 0.02 * (hi - lo) in the middle.",
+    "why": "Step 5 of proof.md (line 11, 'Cuts and halving') requires dividing the interval at 0.49 and keeping both closed parts so their union covers the parent box; the gap drops any solution whose coordinate lies in (0.51 * lo + 0.49 * hi, 0.49 * lo + 0.51 * hi).",
+    "case": "With the default CUT = 0.49f, splitting a box whose chosen coordinate has [lo, hi] = [-1.0f, 1.0f] (or any symmetric y-interval [-Rhi, Rhi]) gives s = 0 child [-1.0f, -0.02f] and s = 1 child [0.02f, 1.0f], dropping the entire interval (-0.02f, 0.02f), including y = 0 (the y-coordinate of every body in the collinear central configuration); similarly [0.0f, 1.0f] splits into [0.0f, 0.49f] and [0.51f, 1.0f], dropping (0.49f, 0.51f).",
+    "confidence": 100
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 100,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"466\",\n      \"what\": \"When splitting a box along coordinate var[from], the s == 0 child sets hi = mid = (1 - CUT) * lo + CUT * hi, but the s == 1 child sets lo = CUT * lo + (1 - CUT) * hi instead of mid. Because CUT = 0.49f < 0.5f, the two children are disjoint and leave an uncovered gap of width 0.02 * (hi - lo) in the middle.\",\n      \"why\": \"Step 5 of proof.md (line 11, 'Cuts and halving') requires dividing the interval at 0.49 and keeping both closed parts so their union covers the parent box; the gap drops any solution whose coordinate lies in (0.51 * lo + 0.49 * hi, 0.49 * lo + 0.51 * hi).\",\n      \"case\": \"With the default CUT = 0.49f, splitting a box whose chosen coordinate has [lo, hi] = [-1.0f, 1.0f] (or any symmetric y-interval [-Rhi, Rhi]) gives s = 0 child [-1.0f, -0.02f] and s = 1 child [0.02f, 1.0f], dropping the entire interval (-0.02f, 0.02f), including y = 0 (the y-coordinate of every body in the collinear central configuration); similarly [0.0f, 1.0f] splits into [0.0f, 0.49f] and [0.51f, 1.0f], dropping (0.49f, 0.51f).\",\n      \"confidence\": 100\n    }\n  ]\n}\n```\n"
+}

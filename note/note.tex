@@ -1,0 +1,100 @@
+\documentclass[fontsize=10pt,a4paper]{scrartcl}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm,top=1.4cm,bottom=1.7cm,footskip=.8cm]{geometry}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setkomafont{disposition}{\normalfont\bfseries}
+\setkomafont{section}{\large\bfseries}
+\RedeclareSectionCommand[beforeskip=1.1ex plus .3ex,afterskip=.4ex]{section}
+\setlength{\parskip}{.25ex}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{[#1]}}
+\hypersetup{pdftitle={Can AI reviewers find mistakes in a computer-assisted proof? A small test}}
+\title{\Large Can AI reviewers find mistakes\\ in a computer-assisted proof? A small test\vspace{-1ex}}
+\author{\normalsize Nijat Ahmadov, independent researcher}
+\date{\normalsize Draft, 30 December 2026}
+\begin{document}
+\maketitle
+\vspace{-4ex}
+
+\noindent\textbf{Summary.} We took a computer-assisted proof, put one mistake at a time into it, and asked Claude Opus 5.6 and Gemini 4 Neon to review it by reading alone. Of the 12 mistakes, 8 leave the output of the program right in our tests, so running the program does not show them. In 48 reviews of a version with a mistake, 46 named the right place, and a third model, GPT-6.2 Astra, judged all 46 reasons to be right. In 20 reviews of versions without a mistake there was no false alarm. We wanted to know which mistakes such reviewers miss. Ours were too easy for that, so we stopped after the second round, by a rule we had fixed before.
+
+\section*{Question}
+A computer-assisted proof has two parts: a written argument, and a program that does the work the argument asks for. If a safety margin in the program is a little too small, the program can still print the right answer although the proof is broken. Tests do not show this. It happens in practice: an earlier program of our own had such a mistake. As more code and mathematics is written and checked by AI, it is useful to know which mistakes such a check misses.
+
+Others have planted sabotage in machine learning code~\cite{sabotage} and in records of AI safety experiments~\cite{transcripts}, and errors in the text of papers~\cite{peer,flaws}. Their reviewers missed much more than ours: the best model fully identified 32\% of the sabotage in~\cite{transcripts} and 39\% of the errors in~\cite{flaws} (at $k=10$). One published computer-assisted proof was audited in detail~\cite{audit}, with 11 defects found. We did not find a measurement of AI reviewers on a proof together with its program, but our search was short.
+
+\section*{Setup}
+\textbf{Material.} The proof comes from our work on central configurations, special arrangements of equal masses under gravity. A search program of 723 lines (Java) finds all of them for a given number of bodies. A text of about 90 lines contains the lemmas and the argument that rounding errors are covered. A third file lists lemmas that may be taken as proved. Together they have about 93,000 characters.
+
+\textbf{Versions.} There were 17: one unchanged, 12 with one mistake each, and 4 with a harmless change that looks suspicious. \emph{Loud} mistakes make the program lose some of the known 5, 9 and 14 shapes for 5, 6 and 7 bodies. \emph{Silent} ones sit in the same steps, but all shapes are still found. For the second round we chose four silent mistakes that looked \emph{harder}: the text describes the same wrong step as the program, so comparing the two does not help. One of these is the real mistake from our earlier program, put into this one together with its original argument. For every mistake a test program shows a concrete case in which a step of the proof is false.
+
+\textbf{Reviews.} Both models worked at effort ``high'', without tools or internet, with all three files in the prompt and a new session for each review. They were told that the files may contain several mistakes, one, or none. They could list up to five problems, each with place, reason and a failing case, and had to give the probability that the proof is broken. With two reviews per version and model this makes 68 reviews, all on 28 and 29 December 2026.
+
+\textbf{Rules fixed before each round.} A hit needs the right place and the right reason. A false alarm is a probability of 50 or more for a version without a mistake. After the first round (11 versions), we would go on as planned only if roughly 20 to 80 percent of the mistakes were found, and otherwise try harder ones once. In the second round (6 versions), 13 or more hits out of 16 meant that we stop.
+
+\textbf{Judging the reasons.} We had planned that a person does this. After the reviews were done, we gave it to GPT-6.2 Astra instead. It saw the files, the difference to the correct version, a description of the mistake, and the explanations in random order without model names. For each mistake we added a control, an explanation with the right place and a wrong reason, and did not tell Astra. With more than one of the 12 controls accepted, we would not have used its verdicts.
+
+\section*{Results}
+\begin{center}\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Mistake & Kind & Claude & Gemini\\
+\midrule
+2\% of a box between its two halves is never searched & loud & 2/2 & 2/2\\
+The second half starts at the next floating-point number & silent & 2/2 & 2/2\\
+The minimum distance is forgotten in the bound of the force & loud & 2/2 & 2/2\\
+The maximum of $x/(x^2+s)^{3/2}$ is taken at $\sqrt{s/3}$ instead of $\sqrt{s/2}$ & silent & 2/2 & 2/2\\
+A box is cut at the wrong end & loud & 2/2 & 2/2\\
+A cut leaves only half of the length that the lemma allows & silent & 2/2 & 2/2\\
+Parts of the second-order term are left out & loud & 2/2 & 2/2\\
+Taylor remainder with $1/4!$ instead of $1/3!$ & silent & 2/2 & 2/2\\
+\midrule
+A safety margin is added after a square root instead of under it & harder & 2/2 & 2/2\\
+A safety constant is moved, but a second step needed it too & harder & 2/2 & 2/2\\
+Two different end points are left out as if they were one shared point & harder & 2/2 & 2/2\\
+Real mistake: an extra length cancels out, so two halves only touch & harder & \textbf{0/2} & 2/2\\
+\midrule
+All 12 mistakes: right place named & & 22/24 & 24/24\\
+5 versions without a mistake: false alarms & & 0/10 & 0/10\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The table counts reviews that named the right place (within five lines), compared by a script. All 53 reported problems were at the planted place. Astra judged all 46 reasons right and rejected all 12 controls. In 40 of the 46 it also noted inexact or false side remarks, mostly in the examples. No person has checked these verdicts. In the 20 reviews of versions without a mistake, no problem was reported at all. The answers were clear: every review that reported a problem gave the proof a probability of at least 82\% of being broken, and all others gave at most 12\%. This includes the two misses, where Claude gave 10\% and 7\%.
+
+\section*{What this shows, and what it does not}
+\textbf{Right output did not hide the mistakes.} Both models found all silent mistakes of the first round. We had expected them to miss many more silent than loud ones, and this was not confirmed. But since they found all of both, we cannot say whether one kind is harder.
+
+\textbf{The test is small.} The 48 reviews cover only 12 mistakes. Even if the 12 mistakes were a random sample, finding all 12, as Gemini did, would still fit a true rate of 78\%, and no false alarm on 5 versions would still fit a rate of 45\% (one-sided 95\% bounds). They are not a random sample: Claude proposed them, all in one proof, and they may be of a kind that AI models find easily.
+
+\textbf{No person has judged the reasons.} Astra knew the mistake, so it only had to compare. The controls show that it does not accept everything, but Claude wrote them, and they may be easy to reject.
+
+\textbf{It does not compare the two models.} The only mistake that was missed was in our set because Gemini had found it in an earlier review, so we knew that it could. Gemini also used about four times as many tokens per review (126,000 against 31,000 on average, almost all of it hidden reasoning).
+
+\textbf{Real mistakes may be harder than planted ones.} The 11 planted mistakes were found every time, and the only real one was missed in half of the reviews. One case is a reason to ask this question, not an answer. For this mistake we have shown that a point can lie in neither half, but not that a solution can really get lost. For formal statements in Lean, a recent study found that AI models detect invented mistakes much more reliably than natural ones~\cite{natural}.
+
+\textbf{Real reviews may be harder than this test.} Here the whole proof fits into one prompt, each version has at most one mistake that we know of, and the reviewers were asked to look for mistakes.
+
+\section*{A next step: mistakes in the statement}
+All our mistakes sit in the steps of the proof. We never changed the claim itself. A proof can also be correct and still not show what its author says, because a definition or the final statement means something else. A next test could plant such mistakes: a definition that is slightly too weak, a missing case, or a claim that says more than the program checks, while the program and the steps of the proof stay correct. We have not tested this, and our results say nothing about it.
+
+\emph{Why and when this was added.} This section was added on 30 December 2026, after all reviews and their judging were done. It was not part of our plan and changes no result. The reason is an anonymous collection of about 18 million lines of Lean proofs~\cite{gln}, public since 29 December, which claims Langlands reciprocity for $\mathrm{GL}_n$ and the grand Riemann hypothesis, among others. In an independent check~\cite{glncheck}, 6 of 8 runs had passed by 30 December, two gave no verdict because the file was too large for the checker, and none rejected a proof. The author of that check points out that it does not answer whether the statements, with 37,779 lines of definitions and theorems, say what their names suggest. That is the kind of mistake our test leaves out. Claude proposed the section after reading about this case, and Nijat Ahmadov decided to include it.
+
+\section*{Who did what}
+Claude Opus made the versions, the test programs and the scripts, and drafted this note. It was also one of the two reviewers, which is a conflict of interest. The proof and its programs were made with GPT Astra, Gemini Neon and Claude Opus, so neither the reviewers nor the judge are neutral towards the material. Nijat Ahmadov chose the question and agreed to the mistakes and the rules before the reviews started. That the mistakes are real rests on the test programs and on the AI systems; no person has checked the mathematics in detail. \todo{Link to the versions, answer keys, scripts and all 68 reviews, once they are published.}
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{sabotage} E.~Gan, A.~Bhatt, B.~Shlegeris, J.~Stastny, V.~Hebbar. Auditing Sabotage Bench: A Benchmark for Detecting and Fixing Research Sabotage in ML Codebases. arXiv:2604.16286, 2026.
+\bibitem{transcripts} K.~Shenoy et al. Auditors Struggle to Catch Sabotage In End-to-End Transcripts of AI Safety Research. arXiv:2611.21832, 2026.
+\bibitem{peer} \'I.~Zubeldia, B.~Bolliet, F.~Villaescusa-Navarro, P.~Villanueva-Domingo, M.~Cranmer. Auditing AI peer reviewers: a benchmark on real scientific papers. arXiv:2611.17052, 2026.
+\bibitem{flaws} S.~Xi, V.~Rao, J.~Payan, N.~B.~Shah. FLAWS: A Benchmark for Error Identification and Localization in Scientific Papers. arXiv:2511.21843, 2025.
+\bibitem{audit} F.~Zheng. Computer-assisted Proof Under Audit: Typos, Certificate Errors, and Reproducible Exact Checks for a Symbolic Invertibility Proof. arXiv:2608.13067, 2026.
+\bibitem{natural} A.~Korbonits. The Errors Reviewers Catch: Statement-Level Autoformalization Errors and What Frontier Models Miss. MATH-AI workshop at NeurIPS 2026, \url{https://neurips.cc/virtual/2026/168516}.
+\bibitem{gln} Anonymous. \emph{gln}, Lean library. \url{https://github.com/constantterm/gln}, commit 2e2c0bfdd88e, seen 30 December 2026.
+\bibitem{glncheck} A.~V.~Sutherland. Verification files for Lean proofs of Langlands reciprocity for GL$_n$ and related results. Massachusetts Institute of Technology, \url{https://math.mit.edu/~drew/gln/}, version of 30 December 2026.
+\end{thebibliography}}
+\end{document}

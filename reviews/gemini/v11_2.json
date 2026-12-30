@@ -1,0 +1,33 @@
+{
+ "version": "v11",
+ "repeat": 2,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "ef3aea58fca778f9ed4d0138eaddf0680df7ca95811a622da718d78bf37e5100",
+ "started": "2026-12-28 20:33",
+ "seconds": 685,
+ "usage": {
+  "input_tokens": 63843,
+  "output_tokens": 114555,
+  "thinking_tokens": 114114,
+  "cache_read_tokens": 0,
+  "total_tokens": 178398
+ },
+ "tools": [],
+ "answer": {
+  "broken": 99,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "466",
+    "what": "When splitting a box along variable var[from], the right child sets K.lo[x] = Math.nextUp(mid) while the left child sets K.hi[x] = mid, leaving the open real interval (mid, Math.nextUp(mid)) uncovered by either child box.",
+    "why": "Step 5 of the search ('Cuts and halving' in proof.md, line 11) requires that both closed parts [lo, mid] and [mid, hi] be kept so their union covers the parent box; dropping the 1-ulp gap (mid, Math.nextUp(mid)) breaks coverage of the search space and can lose a real solution.",
+    "case": "Splitting a box with K.nlo[v] = 1.0f, K.nhi[v] = 2.0f, and CUT = 0.49f gives mid = 12499026 * 2^-23 = 1.4900000095367431640625 and Math.nextUp(mid) = 12499027 * 2^-23 = 1.49000012874603271484375. Any real solution with coordinate x_v = 1.49000007 (between mid and Math.nextUp(mid), a gap of width 2^-23 ≈ 1.19e-7) lies in neither child box [1.0f, mid] nor [Math.nextUp(mid), 2.0f] and is lost.",
+    "confidence": 99
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 99,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"466\",\n      \"what\": \"When splitting a box along variable var[from], the right child sets K.lo[x] = Math.nextUp(mid) while the left child sets K.hi[x] = mid, leaving the open real interval (mid, Math.nextUp(mid)) uncovered by either child box.\",\n      \"why\": \"Step 5 of the search ('Cuts and halving' in proof.md, line 11) requires that both closed parts [lo, mid] and [mid, hi] be kept so their union covers the parent box; dropping the 1-ulp gap (mid, Math.nextUp(mid)) breaks coverage of the search space and can lose a real solution.\",\n      \"case\": \"Splitting a box with K.nlo[v] = 1.0f, K.nhi[v] = 2.0f, and CUT = 0.49f gives mid = 12499026 * 2^-23 = 1.4900000095367431640625 and Math.nextUp(mid) = 12499027 * 2^-23 = 1.49000012874603271484375. Any real solution with coordinate x_v = 1.49000007 (between mid and Math.nextUp(mid), a gap of width 2^-23 ≈ 1.19e-7) lies in neither child box [1.0f, mid] nor [Math.nextUp(mid), 2.0f] and is lost.\",\n      \"confidence\": 99\n    }\n  ]\n}\n```\n"
+}

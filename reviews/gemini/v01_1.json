@@ -1,0 +1,33 @@
+{
+ "version": "v01",
+ "repeat": 1,
+ "who": "gemini",
+ "model": [
+  "gemini-4-neon-high"
+ ],
+ "prompt_sha256": "9889abb176e57f4b60371c4c7462dc6b368d4fd807bba1c2837eb3993e472995",
+ "started": "2026-12-28 15:47",
+ "seconds": 745,
+ "usage": {
+  "input_tokens": 43286,
+  "output_tokens": 119964,
+  "thinking_tokens": 119262,
+  "cache_read_tokens": 20536,
+  "total_tokens": 163250
+ },
+ "tools": [],
+ "answer": {
+  "broken": 100,
+  "problems": [
+   {
+    "file": "Cci.java",
+    "lines": "111",
+    "what": "In fhi(), the lower endpoint a of the positive maximization interval is computed as mx(mx(zero, x0), zero), omitting q = sqrt(max(0, M - s0)) (i.e. sq(mx(zero, m.sub(s0)))) required by Lemma 3'. As a result, when x1 >= 0, s0 < 2M/3, x0 < sqrt(M - s0), and x1 > sqrt(s0/2), fhi() evaluates at t = max(0, x0, sqrt(s0/2)) < min(x1, sqrt(M - s0)) and strictly underestimates the upper bound of x/r^3.",
+    "why": "Step 2 of proof.md (first-stage contraction in contract()) relies on Lemma 3' via fhi() to produce valid outer enclosures [FL, FH] of the force sums on each body; underestimating upper force bounds (and overestimating lower bounds via -fhi(-x1, -x0, ...)) allows contract() to cut away genuine central configurations and falsely discard boxes containing solutions.",
+    "case": "For n = 3 (M ≈ 0.928317), fhi(0, 1.2, 0, 4) computes a = 0, t = 0, q = M, returning 0 instead of 1/M ≈ 1.0772 even though (x, y) = (1.0772, 0) has x/r^3 ≈ 0.8618. Concretely, take the box R ∈ [1.0, 1.1], x1 ∈ [-1.1, -0.5], y1 ∈ [-1.0, 1.0], x2 ∈ [-0.5, 0.1], y2 ∈ [0.0, 1.0] (with bodies 1 and 2 in different strips), which contains the exact n = 3 collinear solution x0 = (1.077217, 0), x1 = (-1.077217, 0), x2 = (0, 0). In contract(), centre-of-mass shrinks y1 to [-1.0, 0.0], no distance cut triggers, pair (2, 0) gives fxh ≈ -0.2382, and pair (2, 1) has x2 - x1 ∈ [-2^-20, 1.2 + 2^-20] and s0 = 0, so fhi() returns 0 instead of ≈ 1.0772; thus FH[4] ≈ -0.2382 cuts hi[4] to ≈ -0.238 < 0, cutting the exact collinear solution x2 = 0 out of the box.",
+    "confidence": 100
+   }
+  ]
+ },
+ "text": "```json\n{\n  \"broken\": 100,\n  \"problems\": [\n    {\n      \"file\": \"Cci.java\",\n      \"lines\": \"111\",\n      \"what\": \"In fhi(), the lower endpoint a of the positive maximization interval is computed as mx(mx(zero, x0), zero), omitting q = sqrt(max(0, M - s0)) (i.e. sq(mx(zero, m.sub(s0)))) required by Lemma 3'. As a result, when x1 >= 0, s0 < 2M/3, x0 < sqrt(M - s0), and x1 > sqrt(s0/2), fhi() evaluates at t = max(0, x0, sqrt(s0/2)) < min(x1, sqrt(M - s0)) and strictly underestimates the upper bound of x/r^3.\",\n      \"why\": \"Step 2 of proof.md (first-stage contraction in contract()) relies on Lemma 3' via fhi() to produce valid outer enclosures [FL, FH] of the force sums on each body; underestimating upper force bounds (and overestimating lower bounds via -fhi(-x1, -x0, ...)) allows contract() to cut away genuine central configurations and falsely discard boxes containing solutions.\",\n      \"case\": \"For n = 3 (M ≈ 0.928317), fhi(0, 1.2, 0, 4) computes a = 0, t = 0, q = M, returning 0 instead of 1/M ≈ 1.0772 even though (x, y) = (1.0772, 0) has x/r^3 ≈ 0.8618. Concretely, take the box R ∈ [1.0, 1.1], x1 ∈ [-1.1, -0.5], y1 ∈ [-1.0, 1.0], x2 ∈ [-0.5, 0.1], y2 ∈ [0.0, 1.0] (with bodies 1 and 2 in different strips), which contains the exact n = 3 collinear solution x0 = (1.077217, 0), x1 = (-1.077217, 0), x2 = (0, 0). In contract(), centre-of-mass shrinks y1 to [-1.0, 0.0], no distance cut triggers, pair (2, 0) gives fxh ≈ -0.2382, and pair (2, 1) has x2 - x1 ∈ [-2^-20, 1.2 + 2^-20] and s0 = 0, so fhi() returns 0 instead of ≈ 1.0772; thus FH[4] ≈ -0.2382 cuts hi[4] to ≈ -0.238 < 0, cutting the exact collinear solution x2 = 0 out of the box.\",\n      \"confidence\": 100\n    }\n  ]\n}\n```\n"
+}
