@@ -1,6 +1,6 @@
 # Can AI reviewers find mistakes in a computer-assisted proof? A small test
 
-By Nijat Ahmadov, independent researcher. The text is in [`note/note.pdf`](note/note.pdf) (draft).
+By Nijat Ahmadov, independent researcher. The text is in [`note/note.pdf`](note/note.pdf).
 
 We took a computer-assisted proof, put one mistake at a time into it, and asked Claude Opus 5.6 and Gemini 4 Neon to review it by reading alone.
 
